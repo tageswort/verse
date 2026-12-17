@@ -13,8 +13,8 @@ func TestExport(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if count != 2*(18+6) {
-		t.Errorf("wrote %d files, expected 18 calendars and 6 languages for each of two years", count)
+	if count != 2*(19+7) {
+		t.Errorf("wrote %d files, expected 19 calendars and 7 languages for each of two years", count)
 	}
 	content, err := os.ReadFile(filepath.Join(out, "2027", "at.json"))
 	if err != nil {

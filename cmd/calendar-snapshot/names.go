@@ -135,7 +135,7 @@ func (names *nameBuilder) sourceNames(language string, config languageNames) (ma
 		if err != nil {
 			return nil, err
 		}
-		if len(paths) == 0 {
+		if len(paths) == 0 && len(config.API) > 0 {
 			return nil, fmt.Errorf("the corpus has no %s", pattern)
 		}
 		for _, path := range paths {
@@ -168,6 +168,7 @@ var (
 	afterAsh        = regexp.MustCompile(`^([A-Z][a-z]+)AfterAshWednesday$`)
 	christmasDay    = regexp.MustCompile(`^(?:DayAfterEpiphany|ChristmasWeekday)([A-Z][a-z]+day)$`)
 	january         = regexp.MustCompile(`^(?:DayAfterEpiphany|ChristmasWeekday)Jan(\d+)$`)
+	sunday          = regexp.MustCompile(`^(OrdSunday|Advent|Lent|Easter)(\d+)$`)
 	december        = regexp.MustCompile(`^(Advent|Christmas)WeekdayDec(\d+)$`)
 )
 
@@ -187,7 +188,10 @@ func (config languageNames) weekday(key string) string {
 			}
 			day = config.Weekdays[index]
 		}
-		return strings.NewReplacer("{day}", day, "{n}", number).Replace(config.Patterns[pattern])
+		return strings.NewReplacer("{day}", day, "{n}", number, "{roman}", roman(number)).Replace(config.Patterns[pattern])
+	}
+	if match := sunday.FindStringSubmatch(key); match != nil {
+		return fill(strings.TrimSuffix(match[1], "Sunday")+"Sunday", "", match[2])
 	}
 	if match := weekOf.FindStringSubmatch(key); match != nil {
 		return fill(match[1], match[3], match[2])
@@ -216,4 +220,22 @@ func (config languageNames) weekday(key string) string {
 		return config.Patterns["SaturdayMary"]
 	}
 	return ""
+}
+
+// roman writes week numbers the way some languages print them, as in "Pekan Biasa XXXIV".
+func roman(number string) string {
+	var value int
+	if _, err := fmt.Sscan(number, &value); err != nil || value < 1 {
+		return number
+	}
+	var out strings.Builder
+	for _, step := range []struct {
+		value  int
+		symbol string
+	}{{40, "XL"}, {10, "X"}, {9, "IX"}, {5, "V"}, {4, "IV"}, {1, "I"}} {
+		for ; value >= step.value; value -= step.value {
+			out.WriteString(step.symbol)
+		}
+	}
+	return out.String()
 }

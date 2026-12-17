@@ -74,6 +74,11 @@
     "review_url": "https://gcatholic.org/calendar/{year}/IE-en"
   },
   {
+    "id": "id", "country": "ID", "default": true, "scope": "regional_baseline",
+    "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "THURSDAY", "corpus_christi": "SUNDAY",
+    "review_url": "https://gcatholic.org/calendar/{year}/ID-en"
+  },
+  {
     "id": "it", "country": "IT", "default": true, "scope": "national_baseline",
     "nation": "IT", "locale": "it_IT",
     "review_url": "https://www.chiesacattolica.it/liturgia-del-giorno/"

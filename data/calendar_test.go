@@ -32,6 +32,7 @@ var expectedDates = map[string]struct{ epiphanyOn6January, ascensionOnThursday, 
 	"es":                    {true, false, false},
 	"fr":                    {false, true, false},
 	"gb-england-wales":      {true, true, false},
+	"id":                    {false, true, false},
 	"ie":                    {true, false, false},
 	"it":                    {true, false, false},
 	"mx":                    {false, false, true},
@@ -121,7 +122,7 @@ func TestEventNamesCoverSharedCalendar(t *testing.T) {
 		if err := ReadJSON(fmt.Sprintf("event-names-%d.json.gz", year), &names); err != nil {
 			t.Fatal(err)
 		}
-		for _, language := range []string{"de", "es", "fr", "it", "nl", "pt"} {
+		for _, language := range []string{"de", "es", "fr", "id", "it", "nl", "pt"} {
 			for _, profile := range calendar.Profiles {
 				// Local observances in these countries may stay in English.
 				if profile.Country == "US" || profile.Country == "CA" || profile.Country == "NL" && language != "nl" {
