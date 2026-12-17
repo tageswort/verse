@@ -1,0 +1,101 @@
+[
+  {
+    "id": "nz", "country": "NZ", "default": true, "scope": "regional_baseline",
+    "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
+    "review_url": "https://catholic.org.nz/resources/national-calendar-{year}"
+  },
+  {
+    "id": "de", "country": "DE", "default": true, "scope": "regional_baseline",
+    "epiphany": "JAN6", "ascension": "THURSDAY", "corpus_christi": "THURSDAY",
+    "review_url": "https://schott.erzabtei-beuron.de/register/kalendarium/index.html"
+  },
+  {
+    "id": "us", "country": "US", "default": true, "scope": "national_baseline",
+    "nation": "US", "locale": "en_US",
+    "lectionaries": ["missals/propriumdesanctis_US_2011/lectionary/en_US.json", "calendars/nations/US/lectionary/en_US.json"],
+    "review_url": "https://www.usccb.org/resources/{year}cal.pdf"
+  },
+  {
+    "id": "us-ascension-thursday", "country": "US", "default": false, "scope": "national_baseline",
+    "nation": "US", "locale": "en_US", "thursday_ascension_diocese": "boston_us",
+    "lectionaries": ["missals/propriumdesanctis_US_2011/lectionary/en_US.json", "calendars/nations/US/lectionary/en_US.json"],
+    "review_url": "https://www.usccb.org/resources/{year}cal.pdf"
+  },
+  {
+    "id": "at", "country": "AT", "default": true, "scope": "regional_baseline",
+    "epiphany": "JAN6", "ascension": "THURSDAY", "corpus_christi": "THURSDAY",
+    "review_url": "https://schott.erzabtei-beuron.de/register/kalendarium/index.html"
+  },
+  {
+    "id": "au", "country": "AU", "default": true, "scope": "regional_baseline",
+    "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
+    "review_url": "https://nlc.catholic.org.au/current-liturgical-calendar"
+  },
+  {
+    "id": "be", "country": "BE", "default": true, "scope": "regional_baseline",
+    "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "THURSDAY", "corpus_christi": "SUNDAY",
+    "review_url": "https://gcatholic.org/calendar/{year}/BE-en"
+  },
+  {
+    "id": "br", "country": "BR", "default": true, "scope": "regional_baseline",
+    "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "THURSDAY",
+    "review_url": "https://gcatholic.org/calendar/{year}/BR-pt"
+  },
+  {
+    "id": "ca", "country": "CA", "default": true, "scope": "national_baseline",
+    "nation": "CA", "locale": "en_CA",
+    "lectionaries": ["calendars/nations/CA/lectionary/en_CA.json"],
+    "review_url": "https://gcatholic.org/calendar/{year}/CA-en"
+  },
+  {
+    "id": "es", "country": "ES", "default": true, "scope": "regional_baseline",
+    "epiphany": "JAN6", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
+    "review_url": "https://gcatholic.org/calendar/{year}/ES-es"
+  },
+  {
+    "id": "fr", "country": "FR", "default": true, "scope": "regional_baseline",
+    "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "THURSDAY", "corpus_christi": "SUNDAY",
+    "review_url": {
+      "2026": "https://liturgie.catholique.fr/wp-content/uploads/sites/11/2026/02/33-ORDO-2025-2026-ANNEE-A.pdf",
+      "2027": "https://liturgie.catholique.fr/wp-content/uploads/sites/11/2026/02/34-ORDO-2026-2027-ANNEE-B.pdf"
+    }
+  },
+  {
+    "id": "gb-england-wales", "country": "GB", "default": true, "scope": "regional_baseline",
+    "epiphany": "JAN6", "ascension": "THURSDAY", "corpus_christi": "SUNDAY",
+    "review_url": {
+      "2026": "https://liturgyoffice.org.uk/Calendar/2026/Calendar-2026.pdf",
+      "2027": "https://www.liturgyoffice.org.uk/Calendar/2027/Ordo-2027.pdf"
+    }
+  },
+  {
+    "id": "ie", "country": "IE", "default": true, "scope": "regional_baseline",
+    "epiphany": "JAN6", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
+    "review_url": "https://gcatholic.org/calendar/{year}/IE-en"
+  },
+  {
+    "id": "it", "country": "IT", "default": true, "scope": "national_baseline",
+    "nation": "IT", "locale": "it_IT",
+    "review_url": "https://www.chiesacattolica.it/liturgia-del-giorno/"
+  },
+  {
+    "id": "mx", "country": "MX", "default": true, "scope": "regional_baseline",
+    "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "THURSDAY",
+    "review_url": "https://gcatholic.org/calendar/{year}/MX-es"
+  },
+  {
+    "id": "nl", "country": "NL", "default": true, "scope": "national_baseline",
+    "nation": "NL", "locale": "nl_NL",
+    "review_url": "https://gcatholic.org/calendar/{year}/NL-en"
+  },
+  {
+    "id": "ph", "country": "PH", "default": true, "scope": "regional_baseline",
+    "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
+    "review_url": "https://gcatholic.org/calendar/{year}/PH-en"
+  },
+  {
+    "id": "pt", "country": "PT", "default": true, "scope": "regional_baseline",
+    "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "THURSDAY",
+    "review_url": "https://gcatholic.org/calendar/{year}/PT-pt"
+  }
+]

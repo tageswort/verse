@@ -10,6 +10,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -28,6 +29,9 @@ type snapshot struct {
 
 type profile struct {
 	ID                 string `json:"id"`
+	Country            string `json:"country"`
+	Tradition          string `json:"tradition"`
+	Default            bool   `json:"default"`
 	Scope              string `json:"scope"`
 	SourceURL          string `json:"source_url"`
 	AlternateSourceURL string `json:"alternate_source_url"`
@@ -55,7 +59,7 @@ func seed(out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	sources, days, err := calendarRows()
+	profiles, sources, days, err := calendarRows()
 	if err != nil {
 		return err
 	}
@@ -76,12 +80,18 @@ ON CONFLICT (id) DO UPDATE
 SET title = EXCLUDED.title, language = EXCLUDED.language,
     source_url = EXCLUDED.source_url, source_sha256 = EXCLUDED.source_sha256;
 
-WITH new_profiles AS (
+`)
+	// Profiles that already exist keep the country, default, and editions the operator chose.
+	if err := stageRows(buf, "calendar_profiles", "id, tradition, country, is_default", profiles); err != nil {
+		return err
+	}
+	fmt.Fprint(buf, `WITH new_profiles AS (
     INSERT INTO verse.calendar_profiles (id, tradition, country, is_default)
-    VALUES ('nz', 'roman-catholic', 'NZ', true),
-           ('de', 'roman-catholic', 'DE', true),
-           ('us', 'roman-catholic', 'US', true),
-           ('us-ascension-thursday', 'roman-catholic', 'US', false)
+    SELECT id, tradition, country, is_default AND NOT EXISTS (
+        SELECT 1 FROM verse.calendar_profiles existing
+        WHERE existing.is_default AND existing.tradition = seed.tradition AND existing.country = seed.country
+    )
+    FROM seed_calendar_profiles seed
     ON CONFLICT (id) DO NOTHING
     RETURNING id
 )
@@ -125,14 +135,21 @@ $$;
 	return buf.Flush()
 }
 
-func copyRows(out io.Writer, table, columns, key, updates string, rows [][]string) error {
+func stageRows(out io.Writer, table, columns string, rows [][]string) error {
 	fmt.Fprintf(out, "CREATE TEMP TABLE seed_%s (LIKE verse.%s) ON COMMIT DROP;\n", table, table)
 	fmt.Fprintf(out, "COPY seed_%s (%s) FROM STDIN WITH (FORMAT csv);\n", table, columns)
 	writer := csv.NewWriter(out)
 	if err := writer.WriteAll(rows); err != nil {
 		return err
 	}
-	fmt.Fprintln(out, `\.`)
+	_, err := fmt.Fprintln(out, `\.`)
+	return err
+}
+
+func copyRows(out io.Writer, table, columns, key, updates string, rows [][]string) error {
+	if err := stageRows(out, table, columns, rows); err != nil {
+		return err
+	}
 	_, err := fmt.Fprintf(out, "INSERT INTO verse.%s (%s) SELECT %s FROM seed_%s ON CONFLICT (%s) DO UPDATE SET %s;\n",
 		table, columns, columns, table, key, updates)
 	return err
@@ -187,47 +204,57 @@ func bibleRows() ([][]string, error) {
 	return rows, nil
 }
 
-func calendarRows() ([][]string, [][]string, error) {
-	contents, err := data.Files.Open("liturgy-2027.json.gz")
+func calendarRows() (profiles, sources, days [][]string, err error) {
+	years, err := data.Years()
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
-	defer contents.Close()
-	source, err := gzip.NewReader(contents)
-	if err != nil {
-		return nil, nil, err
-	}
-	defer source.Close()
-	var calendar snapshot
-	decoder := json.NewDecoder(source)
-	if err := decoder.Decode(&calendar); err != nil {
-		return nil, nil, err
-	}
-	if err := decoder.Decode(new(any)); err != io.EOF {
-		return nil, nil, fmt.Errorf("invalid data after calendar snapshot")
-	}
-	if calendar.Year != 2027 || len(calendar.Profiles) != 4 || calendar.APIVersion == "" || calendar.CitationRevision == "" {
-		return nil, nil, fmt.Errorf("expected a versioned 2027 snapshot with four calendar profiles")
-	}
-
-	var sources, days [][]string
-	profiles := make(map[string]bool)
-	start := time.Date(calendar.Year, time.January, 1, 0, 0, 0, 0, time.UTC)
-	for _, profile := range calendar.Profiles {
-		if profile.ID == "" || profiles[profile.ID] || profile.ReviewURL == "" ||
-			profile.SourceURL == "" || len(profile.Days) != 365 {
-			return nil, nil, fmt.Errorf("invalid calendar profile %q", profile.ID)
+	known := make(map[string][]string)
+	defaults := make(map[string]string)
+	for _, year := range years {
+		var calendar snapshot
+		if err := data.ReadJSON(fmt.Sprintf("liturgy-%d.json.gz", year), &calendar); err != nil {
+			return nil, nil, nil, err
 		}
-		profiles[profile.ID] = true
-		sources = append(sources, []string{profile.ID, strconv.Itoa(calendar.Year), profile.Scope,
-			profile.SourceURL, profile.AlternateSourceURL, profile.ReviewURL, calendar.APIVersion, calendar.CitationRevision})
-		for offset, day := range profile.Days {
-			expected := start.AddDate(0, 0, offset).Format(time.DateOnly)
-			if day.Date != expected || day.Season == "" || len(day.Events) <= 2 || day.Events[0] != '[' {
-				return nil, nil, fmt.Errorf("invalid row for calendar %s on %s", profile.ID, expected)
+		if calendar.Year != year || len(calendar.Profiles) == 0 || calendar.APIVersion == "" || calendar.CitationRevision == "" {
+			return nil, nil, nil, fmt.Errorf("expected a versioned %d snapshot with calendar profiles", year)
+		}
+		seen := make(map[string]bool)
+		for _, profile := range calendar.Profiles {
+			if profile.ID == "" || seen[profile.ID] || profile.Tradition == "" || len(profile.Country) != 2 ||
+				profile.ReviewURL == "" || profile.SourceURL == "" {
+				return nil, nil, nil, fmt.Errorf("invalid calendar profile %q in %d", profile.ID, year)
 			}
-			days = append(days, []string{profile.ID, day.Date, day.Season, day.SundayCycle, day.WeekdayCycle, string(day.Events)})
+			seen[profile.ID] = true
+			row := []string{profile.ID, profile.Tradition, profile.Country, strconv.FormatBool(profile.Default)}
+			if known[profile.ID] == nil {
+				known[profile.ID] = row
+				profiles = append(profiles, row)
+			} else if !slices.Equal(known[profile.ID], row) {
+				return nil, nil, nil, fmt.Errorf("calendar profile %s changes between years", profile.ID)
+			}
+			if region := profile.Tradition + "/" + profile.Country; profile.Default {
+				if other := defaults[region]; other != "" && other != profile.ID {
+					return nil, nil, nil, fmt.Errorf("%s and %s are both the default for %s", other, profile.ID, region)
+				}
+				defaults[region] = profile.ID
+			}
+			sources = append(sources, []string{profile.ID, strconv.Itoa(year), profile.Scope,
+				profile.SourceURL, profile.AlternateSourceURL, profile.ReviewURL, calendar.APIVersion, calendar.CitationRevision})
+
+			date := time.Date(year, time.January, 1, 0, 0, 0, 0, time.UTC)
+			for _, day := range profile.Days {
+				expected := date.Format(time.DateOnly)
+				if day.Date != expected || day.Season == "" || len(day.Events) <= 2 || day.Events[0] != '[' {
+					return nil, nil, nil, fmt.Errorf("invalid row for calendar %s on %s", profile.ID, expected)
+				}
+				days = append(days, []string{profile.ID, day.Date, day.Season, day.SundayCycle, day.WeekdayCycle, string(day.Events)})
+				date = date.AddDate(0, 0, 1)
+			}
+			if date.Year() != year+1 || date.YearDay() != 1 {
+				return nil, nil, nil, fmt.Errorf("calendar %s doesn't cover all of %d", profile.ID, year)
+			}
 		}
 	}
-	return sources, days, nil
+	return profiles, sources, days, nil
 }

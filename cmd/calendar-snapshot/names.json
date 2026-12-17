@@ -1,0 +1,107 @@
+{
+  "en": {
+    "names": {
+      "JesusChristEternalHighPriest": "Our Lord Jesus Christ, the Eternal High Priest",
+      "HLidwina": "Saint Lidwina, Virgin",
+      "MartelarenGorcum": "Holy Martyrs of Gorkum",
+      "Brandsma": "Saint Titus Brandsma, Priest and Martyr",
+      "VerjaardagWijdingKerken": "Dedication of Churches Whose Date of Consecration Is Unknown",
+      "Verkondigers": "All Holy Preachers of the Faith in the Netherlands",
+      "Willibrord": "Saint Willibrord, Bishop, Patron of the Dutch Church Province",
+      "StBenedict": "Saint Benedict, Abbot, Patron of Europe"
+    }
+  },
+  "de": {
+    "weekdays": ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
+    "patterns": {
+      "Ord": "{day} der {n}. Woche im Jahreskreis", "Advent": "{day} der {n}. Adventswoche", "Lent": "{day} der {n}. Fastenwoche",
+      "Easter": "{day} der {n}. Osterwoche", "EasterOctave": "{day} der Osteroktav", "HolyWeek": "{day} der Karwoche",
+      "AfterAsh": "{day} nach Aschermittwoch", "Dec": "{n}. Dezember", "Jan": "{n}. Januar", "ChristmasOctave": "{n}. Tag der Weihnachtsoktav",
+      "Christmas": "{day} der Weihnachtszeit", "SaturdayMary": "Marien-Samstag"
+    },
+    "rules": [
+      ["^(?:St\\.|Sankt|Heiliger|Heilige) ", "Hl. "], ["Do[ck]tor der Kirche", "Kirchenlehrer"], ["Presbyter", "Priester"], ["\\b([IVX]+),", "$1.,"],
+      ["^(\\d)\\. Ostersonntag$", "$1. Sonntag der Osterzeit"]
+    ],
+    "names": {
+      "StsBasilGreg": "Hll. Basilius der Große und Gregor von Nazianz, Bischöfe und Kirchenlehrer", "ConversionStPaul": "Bekehrung des Apostels Paulus",
+      "StsTimothyTitus": "Hll. Timotheus und Titus, Bischöfe", "OurLadyOfLourdes": "Unsere Liebe Frau in Lourdes", "SevenHolyFounders": "Hll. Sieben Gründer des Servitenordens",
+      "ChairStPeter": "Kathedra Petri", "StJoseph": "Hl. Josef, Bräutigam der Gottesmutter Maria", "Annunciation": "Verkündigung des Herrn",
+      "StsPhilipJames": "Hll. Philippus und Jakobus, Apostel", "StJohnAvila": "Hl. Johannes von Ávila, Priester und Kirchenlehrer", "StsNereusAchilleus": "Hll. Nereus und Achilleus, Märtyrer",
+      "OurLadyOfFatima": "Unsere Liebe Frau in Fatima", "MaryMotherChurch": "Maria, Mutter der Kirche", "StChristopherMagallanes": "Hl. Christophorus Magallanes, Priester, und Gefährten, Märtyrer",
+      "StRitaCascia": "Hl. Rita von Cascia, Ordensfrau", "Pentecost": "Pfingsten", "Visitation": "Mariä Heimsuchung", "StEphrem": "Hl. Ephräm der Syrer, Diakon und Kirchenlehrer",
+      "ImmaculateHeart": "Unbeflecktes Herz Mariä", "StsJohnFisherThomasMore": "Hll. John Fisher, Bischof, und Thomas Morus, Märtyrer", "NativityJohnBaptist": "Geburt des hl. Johannes des Täufers",
+      "StIrenaeus": "Hl. Irenäus, Bischof, Märtyrer und Kirchenlehrer", "FirstMartyrsRome": "Die ersten heiligen Märtyrer der Stadt Rom", "StThomasAp": "Hl. Thomas, Apostel",
+      "StAugustineZhaoRong": "Hl. Augustinus Zhao Rong, Priester, und Gefährten, Märtyrer", "OurLadyOfMountCarmel": "Unsere Liebe Frau auf dem Berge Karmel", "StBridget": "Hl. Birgitta von Schweden, Ordensgründerin",
+      "StSharbelMakhluf": "Hl. Scharbel Mahluf, Ordenspriester", "StsJoachimAnne": "Hll. Joachim und Anna, Eltern der Gottesmutter Maria", "StMartha": "Hll. Marta, Maria und Lazarus",
+      "StJaneFrancesDeChantal": "Hl. Johanna Franziska von Chantal, Ordensfrau", "DedicationStMaryMajor": "Weihetag der Basilika Santa Maria Maggiore in Rom", "Transfiguration": "Verklärung des Herrn",
+      "StSixtusIIPope": "Hl. Xystus II., Papst, und Gefährten, Märtyrer", "StsPontianHippolytus": "Hll. Pontianus, Papst, und Hippolyt, Priester, Märtyrer", "Assumption": "Mariä Aufnahme in den Himmel",
+      "NativityVirginMary": "Mariä Geburt", "ExaltationCross": "Kreuzerhöhung", "OurLadyOfSorrows": "Gedächtnis der Schmerzen Mariens", "StsCorneliusCyprian": "Hll. Kornelius, Papst, und Cyprian, Bischof, Märtyrer",
+      "StAndrewKimTaegon": "Hll. Andreas Kim Taegon, Priester, Paul Chong Hasang und Gefährten, Märtyrer", "StWenceslaus": "Hl. Wenzel, Märtyrer", "StsLawrenceRuiz": "Hll. Laurentius Ruiz und Gefährten, Märtyrer",
+      "GuardianAngels": "Heilige Schutzengel", "StDenis": "Hl. Dionysius, Bischof, und Gefährten, Märtyrer", "StJohnXXIII": "Hl. Johannes XXIII., Papst", "StJohnPaulII": "Hl. Johannes Paul II., Papst",
+      "StCallistusIPope": "Hl. Kallistus I., Papst und Märtyrer", "StTeresaJesus": "Hl. Theresia von Ávila, Jungfrau und Kirchenlehrerin", "StThereseChildJesus": "Hl. Theresia vom Kinde Jesus, Jungfrau und Kirchenlehrerin",
+      "StsJeanBrebeuf": "Hll. Johannes de Brébeuf, Isaak Jogues, Priester, und Gefährten, Märtyrer", "StPaulCross": "Hl. Paul vom Kreuz, Priester", "StSimonStJudeAp": "Hll. Simon und Judas, Apostel",
+      "DedicationLateran": "Weihetag der Lateranbasilika", "DedicationStsPeterPaul": "Weihetag der Basiliken St. Peter und St. Paul zu Rom", "ChristKing": "Christkönigssonntag",
+      "StAndrewDungLac": "Hl. Andreas Dung-Lac, Priester, und Gefährten, Märtyrer", "ImmaculateConception": "Hochfest der ohne Erbsünde empfangenen Jungfrau und Gottesmutter Maria",
+      "JuanDiego": "Hl. Juan Diego Cuauhtlatoatzin", "OurLadyOfLoreto": "Unsere Liebe Frau von Loreto", "HolyInnocents": "Unschuldige Kinder", "HolyFamily": "Fest der Heiligen Familie",
+      "Christmas": "Weihnachten, Hochfest der Geburt des Herrn", "Christmas2": "2. Sonntag nach Weihnachten", "StClementIPope": "Hl. Klemens I., Papst und Märtyrer", "StCyrilJerusalem": "Hl. Cyrill von Jerusalem, Bischof und Kirchenlehrer",
+      "BeheadingJohnBaptist": "Enthauptung Johannes des Täufers", "HolyNameMary": "Mariä Namen", "PresentationMary": "Gedenktag Unserer Lieben Frau in Jerusalem", "QueenshipMary": "Maria Königin",
+      "StJamesAp": "Hl. Jakobus, Apostel", "StStephenProtomartyr": "Hl. Stephanus, erster Märtyrer", "StsCyrilMethodius": "Hll. Cyrill, Mönch, und Methodius, Bischof",
+      "StsPerpetuaFelicity": "Hll. Perpetua und Felizitas, Märtyrerinnen", "StAnthonyMaryClaret": "Hl. Antonius Maria Claret, Bischof", "StScholastica": "Hl. Scholastika, Jungfrau",
+      "StCyrilAlexandria": "Hl. Cyrill von Alexandrien, Bischof und Kirchenlehrer",
+      "JesusChristEternalHighPriest": "Jesus Christus, der ewige Hohepriester", "Brandsma": "Hl. Titus Brandsma, Priester und Märtyrer", "Willibrord": "Hl. Willibrord, Bischof, Glaubensbote"
+    }
+  },
+  "es": {
+    "weekdays": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
+    "patterns": {
+      "Ord": "{day} de la {n}.ª semana del Tiempo Ordinario", "Advent": "{day} de la {n}.ª semana de Adviento", "Lent": "{day} de la {n}.ª semana de Cuaresma",
+      "Easter": "{day} de la {n}.ª semana de Pascua", "EasterOctave": "{day} de la Octava de Pascua", "HolyWeek": "{day} Santo",
+      "AfterAsh": "{day} después de Ceniza", "Dec": "{n} de diciembre", "Jan": "{n} de enero", "ChristmasOctave": "Día {n} de la Octava de Navidad",
+      "Christmas": "{day} del tiempo de Navidad", "SaturdayMary": "Santa María en sábado"
+    },
+    "rules": [["\\.$", ""], [" ,", ","], ["^En la dedicación", "Dedicación"], ["^En la ", ""], ["Doctor", "doctor"], ["Doctora", "doctora"], [", Virgen y", ", virgen y"], [", Papa$", ", papa"], [", Apóstol$", ", apóstol"]],
+    "names": {
+      "StDominic": "Santo Domingo de Guzmán, presbítero", "StJamesAp": "Santiago, apóstol", "StJanuarius": "San Genaro, obispo y mártir", "StTuribius": "Santo Toribio de Mogrovejo, obispo",
+      "StMotherTeresa": "Santa Teresa de Calcuta, virgen", "BeheadingJohnBaptist": "Martirio de San Juan Bautista", "OurLadyOfGuadalupe": "Nuestra Señora de Guadalupe",
+      "QueenshipMary": "Bienaventurada Virgen María Reina",
+      "MaryMotherOfGod": "Santa María, Madre de Dios", "StThomasAp": "Santo Tomás, apóstol", "StThomasBecket": "Santo Tomás Becket, obispo y mártir", "StsCorneliusCyprian": "Santos Cornelio, papa, y Cipriano, obispo, mártires",
+      "StBonaventure": "San Buenaventura, obispo y doctor de la Iglesia", "MaryMotherChurch": "Santísima Virgen María, Madre de la Iglesia", "StsPontianHippolytus": "Santos Ponciano, papa, e Hipólito, presbítero, mártires",
+      "StBernardClairvaux": "San Bernardo, abad y doctor de la Iglesia", "StDenis": "San Dionisio, obispo, y compañeros, mártires", "StsArchangels": "Santos Arcángeles Miguel, Gabriel y Rafael",
+      "StSimonStJudeAp": "Santos Simón y Judas, apóstoles", "ChristKing": "Jesucristo, Rey del Universo", "FirstMartyrsRome": "Santos Protomártires de la Iglesia de Roma", "GuardianAngels": "Santos Ángeles Custodios",
+      "StMartha": "Santos Marta, María y Lázaro", "StBarnabasAp": "San Bernabé, apóstol", "StLawrenceDeacon": "San Lorenzo, diácono y mártir", "StSixtusIIPope": "San Sixto II, papa, y compañeros, mártires",
+      "StsJohnFisherThomasMore": "Santos Juan Fisher, obispo, y Tomás Moro, mártires", "Visitation": "Visitación de la Virgen María", "ImmaculateConception": "Inmaculada Concepción de la Virgen María",
+      "Assumption": "Asunción de la Virgen María", "NativityVirginMary": "Natividad de la Virgen María", "DedicationLateran": "Dedicación de la Basílica de Letrán", "DedicationStMaryMajor": "Dedicación de la Basílica de Santa María la Mayor",
+      "StJohnDamascene": "San Juan Damasceno, presbítero y doctor de la Iglesia", "StAndrewKimTaegon": "Santos Andrés Kim Taegon, presbítero, Pablo Chong Hasang y compañeros, mártires", "OurLadyOfFatima": "Nuestra Señora de Fátima",
+      "StIrenaeus": "San Ireneo, obispo, mártir y doctor de la Iglesia", "StJohnAvila": "San Juan de Ávila, presbítero y doctor de la Iglesia", "JesusChristEternalHighPriest": "Jesucristo, Sumo y Eterno Sacerdote"
+    }
+  },
+  "pt": {
+    "weekdays": ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"],
+    "patterns": {
+      "Ord": "{day} da {n}ª semana do Tempo Comum", "Advent": "{day} da {n}ª semana do Advento", "Lent": "{day} da {n}ª semana da Quaresma",
+      "Easter": "{day} da {n}ª semana da Páscoa", "EasterOctave": "{day} da Oitava da Páscoa", "HolyWeek": "{day} da Semana Santa",
+      "AfterAsh": "{day} depois das Cinzas", "Dec": "{n} de dezembro", "Jan": "{n} de janeiro", "ChristmasOctave": "{n}º dia da Oitava do Natal",
+      "Christmas": "{day} do Tempo do Natal", "SaturdayMary": "Santa Maria no sábado"
+    },
+    "rules": [["^N[ao] (?:Festa do )?", ""], ["\\bSanto ([BCDFGJKLMNPQRSVWXZ]|Ti)", "São $1"], ["\\bSão ([AEIÁÉÍ])", "Santo $1"], [", Papa$", ", papa"], [", Apóstolo$", ", apóstolo"], [", Virgem e", ", virgem e"], ["Doutora", "doutora"], ["Doutor ", "doutor "]],
+    "names": {
+      "StMotherTeresa": "Santa Teresa de Calcutá, virgem", "StsCyrilMethodius": "Santos Cirilo, monge, e Metódio, bispo", "StsPerpetuaFelicity": "Santas Perpétua e Felicidade, mártires",
+      "StScholastica": "Santa Escolástica, virgem", "BeheadingJohnBaptist": "Martírio de São João Batista", "QueenshipMary": "Bem-aventurada Virgem Maria, Rainha",
+      "PresentationMary": "Apresentação da Virgem Maria", "StTuribius": "São Turíbio de Mogrovejo, bispo",
+      "MaryMotherOfGod": "Santa Maria, Mãe de Deus", "AshWednesday": "Quarta-feira de Cinzas", "HolyThurs": "Quinta-feira Santa", "GoodFri": "Sexta-feira da Paixão do Senhor", "Easter": "Domingo de Páscoa da Ressurreição do Senhor",
+      "ChairStPeter": "Cátedra de São Pedro, apóstolo", "MaryMotherChurch": "Bem-aventurada Virgem Maria, Mãe da Igreja", "OurLadyOfLoreto": "Bem-aventurada Virgem Maria de Loreto", "StThomasBecket": "São Tomás Becket, bispo e mártir",
+      "StBenedict": "São Bento, abade", "StJerome": "São Jerônimo, presbítero e doutor da Igreja", "Christmas": "Natal do Senhor", "Christmas2": "2º Domingo depois do Natal", "StAmbrose": "Santo Ambrósio, bispo e doutor da Igreja",
+      "StBartholomewAp": "São Bartolomeu, apóstolo", "StCajetan": "São Caetano, presbítero", "StElizabethPortugal": "Santa Isabel de Portugal", "StsCorneliusCyprian": "Santos Cornélio, papa, e Cipriano, bispo, mártires",
+      "StSharbelMakhluf": "São Charbel Makhluf, presbítero", "ImmaculateConception": "Imaculada Conceição da Virgem Maria", "StLawrenceBrindisi": "São Lourenço de Brindisi, presbítero e doutor da Igreja",
+      "StMaryMagdalenePazzi": "Santa Maria Madalena de Pazzi, virgem", "ImmaculateHeart": "Imaculado Coração da Virgem Maria", "Visitation": "Visitação da Virgem Maria", "Assumption": "Assunção da Virgem Maria",
+      "NativityVirginMary": "Natividade da Virgem Maria", "OurLadyOfTheRosary": "Nossa Senhora do Rosário", "OurLadyOfMountCarmel": "Nossa Senhora do Carmo", "OurLadyOfFatima": "Nossa Senhora de Fátima", "OurLadyOfLourdes": "Nossa Senhora de Lourdes",
+      "StChristopherMagallanes": "São Cristóvão Magallanes, presbítero, e companheiros, mártires", "StAugustineCanterbury": "Santo Agostinho de Cantuária, bispo", "DedicationLateran": "Dedicação da Basílica do Latrão",
+      "StMargaretScotland": "Santa Margarida da Escócia", "StJohnAvila": "São João de Ávila, presbítero e doutor da Igreja", "StPioPietrelcina": "São Pio de Pietrelcina, presbítero", "StsJoachimAnne": "Santos Joaquim e Ana, pais da Virgem Maria",
+      "JesusChristEternalHighPriest": "Jesus Cristo, Sumo e Eterno Sacerdote"
+    }
+  },
+  "fr": { "api": ["fr", "CA:fr_CA"], "patterns": { "Jan": "{n} janvier" }, "names": { "JesusChristEternalHighPriest": "Jésus-Christ, souverain et éternel prêtre" } },
+  "it": { "api": ["it", "IT:it_IT"], "names": { "JesusChristEternalHighPriest": "Gesù Cristo, sommo ed eterno sacerdote" } },
+  "nl": { "api": ["nl", "NL:nl_NL"], "patterns": { "Jan": "{n} januari" }, "names": { "Brandsma": "H. Titus Brandsma, priester en martelaar" } }
+}

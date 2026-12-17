@@ -6,7 +6,7 @@ Callers can calculate weighted themes in their own code and pass the values to V
 
 ## PostgreSQL data
 
-The seed bundles the World English Bible (Catholic) and 2027 Roman Rite calendar baselines for NZ, Germany, and two US Ascension schedules. See [data sources and coverage](data/SOURCES.md).
+The seed bundles the World English Bible (Catholic) and Roman Rite calendar baselines for 17 countries in 2026 and 2027, with event names in seven languages. See [data sources and coverage](data/SOURCES.md).
 
 The schema keys Bible text by edition, book, chapter, and verse. Calendar days use a profile and civil date, with the events and reading options in a JSONB column. Reviewed themes and published reflections have their own tables. A published reflection has one row per profile, date, and language and carries the verse text as published.
 
@@ -20,5 +20,24 @@ go run ./cmd/verse-seed | psql -X -v ON_ERROR_STOP=1
 ```
 
 Running the seed again updates the bundled source records. Reviewed themes and published reflections have their own write path.
+
+## Calendar data
+
+Export the bundled calendars as static JSON, with one file for each year and calendar, and one for each year and language:
+
+```sh
+go run ./cmd/calendar-export -out ../tageswort-web/public/api/calendar
+```
+
+To add a country, describe it in `cmd/calendar-snapshot/profiles.json` with the dates its bishops' conference uses for Epiphany, Ascension, and Corpus Christi, and add the same rule to `data/calendar_test.go`. Names that need a correction go in `cmd/calendar-snapshot/names.json`. Then rebuild the snapshot from a checkout of the citation corpus. This step needs a network connection.
+
+```sh
+git clone https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI /tmp/litcal
+git -C /tmp/litcal checkout b231590995b44772bb8f34dc196902e12f1cca14
+go run ./cmd/calendar-snapshot -year 2027 -corpus /tmp/litcal
+go test ./...
+```
+
+Build each bundled year this way. A new year needs no code change, apart from its Easter date in `data/calendar_test.go` and the first and last year in the website's `calendar.js`.
 
 Verse's code uses the [MIT License](LICENSE). The source documents in [data](data/SOURCES.md) describe the terms for the bundled data.

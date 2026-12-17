@@ -1,0 +1,140 @@
+package data
+
+import (
+	"fmt"
+	"testing"
+	"time"
+)
+
+type calendarFile struct {
+	Profiles []struct {
+		ID      string `json:"id"`
+		Country string `json:"country"`
+		Days    []struct {
+			Date   string `json:"date"`
+			Events []struct {
+				Key      string         `json:"key"`
+				Name     string         `json:"name"`
+				Readings map[string]any `json:"readings"`
+			} `json:"events"`
+		} `json:"days"`
+	} `json:"profiles"`
+}
+
+// expectedDates gives the rule of each bishops' conference for the solemnities that can move to a Sunday.
+var expectedDates = map[string]struct{ epiphanyOn6January, ascensionOnThursday, corpusChristiOnThursday bool }{
+	"at":                    {true, true, true},
+	"au":                    {false, false, false},
+	"be":                    {false, true, false},
+	"br":                    {false, false, true},
+	"ca":                    {false, false, false},
+	"de":                    {true, true, true},
+	"es":                    {true, false, false},
+	"fr":                    {false, true, false},
+	"gb-england-wales":      {true, true, false},
+	"ie":                    {true, false, false},
+	"it":                    {true, false, false},
+	"mx":                    {false, false, true},
+	"nl":                    {false, true, false},
+	"nz":                    {false, false, false},
+	"ph":                    {false, false, false},
+	"pt":                    {false, false, true},
+	"us":                    {false, false, false},
+	"us-ascension-thursday": {false, true, false},
+}
+
+func TestTransferredSolemnities(t *testing.T) {
+	easters := map[int]time.Time{
+		2026: time.Date(2026, time.April, 5, 0, 0, 0, 0, time.UTC),
+		2027: time.Date(2027, time.March, 28, 0, 0, 0, 0, time.UTC),
+	}
+	years, err := Years()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(years) != len(easters) {
+		t.Fatalf("got calendars for %v, expected %d years", years, len(easters))
+	}
+	for _, year := range years {
+		t.Run(fmt.Sprint(year), func(t *testing.T) { checkSolemnities(t, year, easters[year]) })
+	}
+}
+
+func checkSolemnities(t *testing.T, year int, easter time.Time) {
+	var calendar calendarFile
+	if err := ReadJSON(fmt.Sprintf("liturgy-%d.json.gz", year), &calendar); err != nil {
+		t.Fatal(err)
+	}
+	if len(calendar.Profiles) != len(expectedDates) {
+		t.Errorf("got %d calendars, expected %d", len(calendar.Profiles), len(expectedDates))
+	}
+	epiphanySunday := time.Date(year, time.January, 2, 0, 0, 0, 0, time.UTC)
+	for epiphanySunday.Weekday() != time.Sunday {
+		epiphanySunday = epiphanySunday.AddDate(0, 0, 1)
+	}
+	either := func(fixed bool, date, sunday time.Time) string {
+		if fixed {
+			return date.Format(time.DateOnly)
+		}
+		return sunday.Format(time.DateOnly)
+	}
+	for _, profile := range calendar.Profiles {
+		dates := make(map[string][]string)
+		for _, day := range profile.Days {
+			hasReadings := false
+			for _, event := range day.Events {
+				dates[event.Key] = append(dates[event.Key], day.Date)
+				hasReadings = hasReadings || len(event.Readings) > 0
+				if event.Name == "" {
+					t.Errorf("%s %s: %s has no name", profile.ID, day.Date, event.Key)
+				}
+			}
+			if !hasReadings {
+				t.Errorf("%s has no readings on %s", profile.ID, day.Date)
+			}
+		}
+		rule := expectedDates[profile.ID]
+		for key, expected := range map[string]string{
+			"Easter":        easter.Format(time.DateOnly),
+			"Epiphany":      either(rule.epiphanyOn6January, time.Date(year, time.January, 6, 0, 0, 0, 0, time.UTC), epiphanySunday),
+			"Ascension":     either(rule.ascensionOnThursday, easter.AddDate(0, 0, 39), easter.AddDate(0, 0, 42)),
+			"CorpusChristi": either(rule.corpusChristiOnThursday, easter.AddDate(0, 0, 60), easter.AddDate(0, 0, 63)),
+		} {
+			if len(dates[key]) != 1 || dates[key][0] != expected {
+				t.Errorf("%s has %s on %v, expected %s", profile.ID, key, dates[key], expected)
+			}
+		}
+	}
+}
+
+func TestEventNamesCoverSharedCalendar(t *testing.T) {
+	years, err := Years()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, year := range years {
+		var calendar calendarFile
+		if err := ReadJSON(fmt.Sprintf("liturgy-%d.json.gz", year), &calendar); err != nil {
+			t.Fatal(err)
+		}
+		var names map[string]map[string]string
+		if err := ReadJSON(fmt.Sprintf("event-names-%d.json.gz", year), &names); err != nil {
+			t.Fatal(err)
+		}
+		for _, language := range []string{"de", "es", "fr", "it", "nl", "pt"} {
+			for _, profile := range calendar.Profiles {
+				// Local observances in these countries may stay in English.
+				if profile.Country == "US" || profile.Country == "CA" || profile.Country == "NL" && language != "nl" {
+					continue
+				}
+				for _, day := range profile.Days {
+					for _, event := range day.Events {
+						if names[language][event.Key] == "" {
+							t.Errorf("%s in %d has no %s name for %s", profile.ID, year, language, event.Key)
+						}
+					}
+				}
+			}
+		}
+	}
+}
