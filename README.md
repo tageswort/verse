@@ -8,7 +8,7 @@ Callers can calculate weighted themes in their own code and pass the values to V
 
 The seed bundles the World English Bible (Catholic) and Roman Rite calendar baselines for 17 countries in 2026 and 2027, with event names in seven languages. See [data sources and coverage](data/SOURCES.md).
 
-The schema keys Bible text by edition, book, chapter, and verse. Calendar days use a profile and civil date, with the events and reading options in a JSONB column. Reviewed themes and published reflections have their own tables. A published reflection has one row per profile, date, and language and carries the verse text as published.
+The schema keys Bible text by edition, book, chapter, and verse. Calendar days use a profile and civil date, with the events and reading options in a JSONB column. Reviewed themes and published reflections have their own tables. Both can cover several verses of a chapter, with `last_verse` marking the end of the passage. A published reflection has one row per profile, date, and language and carries the verse text as published.
 
 A calendar profile identifies a Christian tradition and can specify a country. Each tradition and country pair can have a default profile and regional variants. The profile's approved Bible editions are recorded separately, so readers can choose a language independently of the calendar. Calendar seasons and reading cycles are optional fields because traditions can use different systems.
 

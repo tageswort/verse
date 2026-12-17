@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS verse.verse_themes (
     book text,
     chapter integer,
     verse integer,
+    last_verse integer CHECK (last_verse > verse),
     theme text,
     PRIMARY KEY (edition_id, book, chapter, verse, theme),
     FOREIGN KEY (edition_id, book, chapter, verse)
@@ -89,6 +90,7 @@ CREATE TABLE IF NOT EXISTS verse.daily_reflections (
     book text NOT NULL,
     chapter integer NOT NULL,
     verse integer NOT NULL,
+    last_verse integer CHECK (last_verse > verse),
     verse_text text NOT NULL,
     why text NOT NULL,
     PRIMARY KEY (profile, civil_date, language),
@@ -96,3 +98,10 @@ CREATE TABLE IF NOT EXISTS verse.daily_reflections (
     FOREIGN KEY (edition_id, book, chapter, verse)
         REFERENCES verse.bible_verses (edition_id, book, chapter, verse)
 );
+
+-- A passage can run from verse to last_verse in one chapter. Databases seeded
+-- before this column existed receive it here.
+ALTER TABLE verse.verse_themes
+    ADD COLUMN IF NOT EXISTS last_verse integer CHECK (last_verse > verse);
+ALTER TABLE verse.daily_reflections
+    ADD COLUMN IF NOT EXISTS last_verse integer CHECK (last_verse > verse);
