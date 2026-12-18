@@ -136,7 +136,10 @@
       "StCyrilAlexandria": "Hl. Cyrill von Alexandrien, Bischof und Kirchenlehrer",
       "JesusChristEternalHighPriest": "Jesus Christus, der ewige Hohepriester",
       "Brandsma": "Hl. Titus Brandsma, Priester und Märtyrer",
-      "Willibrord": "Hl. Willibrord, Bischof, Glaubensbote"
+      "Willibrord": "Hl. Willibrord, Bischof, Glaubensbote",
+      "SantoNino": "Fest des Heiligen Kindes Jesus (Santo Niño)",
+      "FiveWoundsLord": "Die Fünf Wunden des Herrn",
+      "StJamesPatronSpain": "Hl. Jakobus, Apostel, Patron Spaniens"
     }
   },
   "es": {
@@ -239,7 +242,10 @@
       "OurLadyOfFatima": "Nuestra Señora de Fátima",
       "StIrenaeus": "San Ireneo, obispo, mártir y doctor de la Iglesia",
       "StJohnAvila": "San Juan de Ávila, presbítero y doctor de la Iglesia",
-      "JesusChristEternalHighPriest": "Jesucristo, Sumo y Eterno Sacerdote"
+      "JesusChristEternalHighPriest": "Jesucristo, Sumo y Eterno Sacerdote",
+      "SantoNino": "El Santo Niño Jesús",
+      "FiveWoundsLord": "Las Cinco Llagas del Señor",
+      "StJamesPatronSpain": "Santiago, apóstol, patrono de España"
     }
   },
   "pt": {
@@ -345,7 +351,10 @@
       "StJohnAvila": "São João de Ávila, presbítero e doutor da Igreja",
       "StPioPietrelcina": "São Pio de Pietrelcina, presbítero",
       "StsJoachimAnne": "Santos Joaquim e Ana, pais da Virgem Maria",
-      "JesusChristEternalHighPriest": "Jesus Cristo, Sumo e Eterno Sacerdote"
+      "JesusChristEternalHighPriest": "Jesus Cristo, Sumo e Eterno Sacerdote",
+      "SantoNino": "O Santo Menino Jesus (Santo Niño)",
+      "FiveWoundsLord": "Cinco Chagas do Senhor",
+      "StJamesPatronSpain": "São Tiago, apóstolo, padroeiro de Espanha"
     }
   },
   "fr": {
@@ -357,7 +366,14 @@
       "Jan": "{n} janvier"
     },
     "names": {
-      "JesusChristEternalHighPriest": "Jésus-Christ, souverain et éternel prêtre"
+      "JesusChristEternalHighPriest": "Jésus-Christ, souverain et éternel prêtre",
+      "SantoNino": "Le Saint Enfant Jésus (Santo Niño)",
+      "FiveWoundsLord": "Les Cinq Plaies du Seigneur",
+      "StJamesPatronSpain": "Saint Jacques, apôtre, patron de l’Espagne",
+      "OrdWeekday13Monday": "Lundi de la Treizième Semaine du Temps Ordinaire",
+      "OrdWeekday13Tuesday": "Mardi de la Treizième Semaine du Temps Ordinaire",
+      "OrdWeekday19Saturday": "Samedi de la Dix-neuvième Semaine du Temps Ordinaire",
+      "OrdWeekday31Monday": "Lundi de la Trente-et-unième Semaine du Temps Ordinaire"
     }
   },
   "it": {
@@ -366,7 +382,14 @@
       "IT:it_IT"
     ],
     "names": {
-      "JesusChristEternalHighPriest": "Gesù Cristo, sommo ed eterno sacerdote"
+      "JesusChristEternalHighPriest": "Gesù Cristo, sommo ed eterno sacerdote",
+      "SantoNino": "Il Santo Bambino Gesù (Santo Niño)",
+      "FiveWoundsLord": "Le Cinque Piaghe del Signore",
+      "StJamesPatronSpain": "San Giacomo, apostolo, patrono di Spagna",
+      "OrdWeekday13Monday": "Lunedì della Tredicesima Settimana del Tempo Ordinario",
+      "OrdWeekday13Tuesday": "Martedì della Tredicesima Settimana del Tempo Ordinario",
+      "OrdWeekday19Saturday": "Sabato della Diciannovesima Settimana del Tempo Ordinario",
+      "OrdWeekday31Monday": "Lunedì della Trentunesima Settimana del Tempo Ordinario"
     }
   },
   "nl": {
@@ -378,7 +401,14 @@
       "Jan": "{n} januari"
     },
     "names": {
-      "Brandsma": "H. Titus Brandsma, priester en martelaar"
+      "Brandsma": "H. Titus Brandsma, priester en martelaar",
+      "SantoNino": "Het Heilig Kind Jezus (Santo Niño)",
+      "FiveWoundsLord": "De Vijf Wonden van de Heer",
+      "StJamesPatronSpain": "Heilige Jakobus, apostel, patroon van Spanje",
+      "OrdWeekday13Monday": "Maandag in de Dertiende week door het jaar",
+      "OrdWeekday13Tuesday": "Dinsdag in de Dertiende week door het jaar",
+      "OrdWeekday19Saturday": "Zaterdag in de Negentiende week door het jaar",
+      "OrdWeekday31Monday": "Maandag in de Een­en­dertigste week door het jaar"
     }
   },
   "id": {
@@ -644,7 +674,10 @@
       "StsTimothyTitus": "St. Timotius dan St. Titus, Uskup",
       "Transfiguration": "Pesta Yesus Menampakkan Kemuliaan-Nya",
       "Trinity": "Hari Raya Tritunggal Mahakudus",
-      "Visitation": "Pesta Santa Perawan Maria Mengunjungi Elisabet"
+      "Visitation": "Pesta Santa Perawan Maria Mengunjungi Elisabet",
+      "SantoNino": "Pesta Kanak-kanak Yesus (Santo Niño)",
+      "FiveWoundsLord": "Lima Luka Tuhan",
+      "StJamesPatronSpain": "Hari Raya Santo Yakobus, Rasul, Pelindung Spanyol"
     }
   },
   "fil": {
@@ -748,6 +781,7 @@
       "Epiphany": "Dakilang Kapistahan ng Pagpapakita ng Panginoon",
       "ExaltationCross": "Kapistahan ng Pagtatampok sa Krus na Banal",
       "FirstMartyrsRome": "Mga Unang Martir ng Banal na Simbahan sa Roma",
+      "FiveWoundsLord": "Ang Limang Sugat ng Panginoon",
       "GoodFri": "Biyernes Santo",
       "GuardianAngels": "Mga Banal na Anghel na Tagatanod",
       "HLidwina": "Santa Lidwina, dalaga",
@@ -782,11 +816,12 @@
       "PalmSun": "Linggo ng Palaspas sa Pagpapakasakit ng Panginoon",
       "Pentecost": "Linggo ng Pentekostes",
       "PrayerUnborn": "Araw ng Panalangin para sa Proteksiyon ng mga Hindi Pa Isinisilang",
-      "Presentation": "Kapistahan ng Pagdadala sa Templo sa Panginoon",
-      "PresentationMary": "Pagdadala sa Templo sa Mahal na Birheng Maria",
+      "Presentation": "Kapistahan ng Pagdadala kay Hesus na Panginoon sa Templo",
+      "PresentationMary": "Pagdadala sa Mahal na Birheng Maria sa Templo",
       "QueenshipMary": "Pagka-Reyna ng Mahal na Birheng Maria",
       "RemembranceDay": "Araw ng Pag-alaala",
       "SacredHeart": "Dakilang Kapistahan ng Kamahal-mahalang Puso ni Hesus",
+      "SantoNino": "Kapistahan ng Panginoong Hesus, ang Banal na Sanggol (Santo Niño)",
       "SevenHolyFounders": "Pitong Banal na Nagtatag ng Orden ng mga Lingkod ni Maria",
       "StAdalbert": "San Adalberto, obispo at martir",
       "StAgatha": "Santa Agueda, dalaga at martir",
@@ -870,6 +905,7 @@
       "StIrenaeus": "San Irineo, obispo, martir at pantas ng Simbahan",
       "StIsidore": "San Isidro Labrador",
       "StJamesAp": "Kapistahan ni Apostol Santiago",
+      "StJamesPatronSpain": "Dakilang Kapistahan ni Apostol Santiago, patron ng Espanya",
       "StJaneFrancesDeChantal": "Santa Juana Francisca de Chantal, namanata sa Diyos",
       "StJanuarius": "San Genaro, obispo at martir",
       "StJeanVianney": "San Juan Maria Vianney, pari",

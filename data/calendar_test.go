@@ -50,6 +50,53 @@ var expectedDates = map[string]struct{ epiphanyOn6January, ascensionOnThursday, 
 var sundaysWithoutReadings = map[string]string{
 	"nl 2026-10-25": "VerjaardagWijdingKerken",
 	"nl 2027-11-07": "Willibrord",
+	"pt 2027-02-07": "FiveWoundsLord",
+}
+
+// localCelebrations are the days on which a country keeps a celebration of its own, or keeps
+// a solemnity on a Sunday instead of its weekday. They were checked against the calendars of
+// England and Wales and GCatholic, and need the same check for every new year.
+var localCelebrations = map[string]string{
+	"br 2026-06-28": "StsPeterPaulAp", "br 2026-06-29": "OrdWeekday13Monday",
+	"br 2026-08-16": "Assumption", "br 2026-08-15": "OrdWeekday19Saturday",
+	"br 2027-07-04": "StsPeterPaulAp", "br 2027-06-29": "OrdWeekday13Tuesday",
+	"br 2027-11-07": "AllSaints", "br 2027-11-01": "OrdWeekday31Monday",
+	"es 2026-07-25": "StJamesPatronSpain", "es 2027-07-25": "StJamesPatronSpain",
+	"gb-england-wales 2026-06-28": "StsPeterPaulAp", "gb-england-wales 2026-06-29": "OrdWeekday13Monday",
+	"gb-england-wales 2026-08-16": "Assumption", "gb-england-wales 2026-08-15": "OrdWeekday19Saturday",
+	"gb-england-wales 2027-10-31": "AllSaints", "gb-england-wales 2027-11-01": "OrdWeekday31Monday",
+	"id 2026-08-16": "Assumption", "id 2026-08-15": "OrdWeekday19Saturday",
+	"ph 2026-01-18": "SantoNino", "ph 2027-01-17": "SantoNino",
+	"pt 2027-02-07": "FiveWoundsLord",
+}
+
+func TestLocalCelebrations(t *testing.T) {
+	years, err := Years()
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := 0
+	for _, year := range years {
+		var calendar calendarFile
+		if err := ReadJSON(fmt.Sprintf("liturgy-%d.json.gz", year), &calendar); err != nil {
+			t.Fatal(err)
+		}
+		for _, profile := range calendar.Profiles {
+			for _, day := range profile.Days {
+				expected := localCelebrations[profile.ID+" "+day.Date]
+				if expected == "" {
+					continue
+				}
+				found++
+				if len(day.Events) != 1 || day.Events[0].Key != expected {
+					t.Errorf("%s %s: expected only %s, got %+v", profile.ID, day.Date, expected, day.Events)
+				}
+			}
+		}
+	}
+	if found != len(localCelebrations) {
+		t.Errorf("found %d of %d days", found, len(localCelebrations))
+	}
 }
 
 func TestTransferredSolemnities(t *testing.T) {
@@ -98,7 +145,7 @@ func checkSolemnities(t *testing.T, year int, easter time.Time) {
 					t.Errorf("%s %s: %s has no name", profile.ID, day.Date, event.Key)
 				}
 			}
-			if !hasReadings {
+			if !hasReadings && sundaysWithoutReadings[profile.ID+" "+day.Date] == "" {
 				t.Errorf("%s has no readings on %s", profile.ID, day.Date)
 			}
 		}

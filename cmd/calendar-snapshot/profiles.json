@@ -39,6 +39,7 @@
   {
     "id": "br", "country": "BR", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "THURSDAY",
+    "local": { "2026-06-28": "StsPeterPaulAp", "2026-08-16": "Assumption", "2027-07-04": "StsPeterPaulAp", "2027-11-07": "AllSaints" },
     "review_url": "https://gcatholic.org/calendar/{year}/BR-pt"
   },
   {
@@ -50,6 +51,7 @@
   {
     "id": "es", "country": "ES", "default": true, "scope": "regional_baseline",
     "epiphany": "JAN6", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
+    "local": { "2026-07-25": "StJamesPatronSpain", "2027-07-25": "StJamesPatronSpain" },
     "review_url": "https://gcatholic.org/calendar/{year}/ES-es"
   },
   {
@@ -63,6 +65,7 @@
   {
     "id": "gb-england-wales", "country": "GB", "default": true, "scope": "regional_baseline",
     "epiphany": "JAN6", "ascension": "THURSDAY", "corpus_christi": "SUNDAY",
+    "local": { "2026-06-28": "StsPeterPaulAp", "2026-08-16": "Assumption", "2027-10-31": "AllSaints" },
     "review_url": {
       "2026": "https://liturgyoffice.org.uk/Calendar/2026/Calendar-2026.pdf",
       "2027": "https://www.liturgyoffice.org.uk/Calendar/2027/Ordo-2027.pdf"
@@ -76,6 +79,7 @@
   {
     "id": "id", "country": "ID", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "THURSDAY", "corpus_christi": "SUNDAY",
+    "local": { "2026-08-16": "Assumption" },
     "review_url": "https://gcatholic.org/calendar/{year}/ID-en"
   },
   {
@@ -96,11 +100,13 @@
   {
     "id": "ph", "country": "PH", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
+    "local": { "2026-01-18": "SantoNino", "2027-01-17": "SantoNino" },
     "review_url": "https://gcatholic.org/calendar/{year}/PH-en"
   },
   {
     "id": "pt", "country": "PT", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "THURSDAY",
+    "local": { "2027-02-07": "FiveWoundsLord" },
     "review_url": "https://gcatholic.org/calendar/{year}/PT-pt"
   }
 ]

@@ -40,6 +40,9 @@ type profileConfig struct {
 	Locale                   string   `json:"locale"`
 	ThursdayAscensionDiocese string   `json:"thursday_ascension_diocese"`
 	Lectionaries             []string `json:"lectionaries"`
+	// Local gives the dates on which the country keeps a celebration of local.json, or one
+	// that its bishops' conference has moved from its own weekday to a Sunday.
+	Local map[string]string `json:"local"`
 	// ReviewURL is an address with an optional {year}, or an object of addresses by year.
 	ReviewURL json.RawMessage `json:"review_url"`
 }
@@ -283,6 +286,14 @@ func buildProfile(config profileConfig, source *apiCalendar, year int, client *c
 		}
 	}
 
+	celebrations, err := localCelebrations()
+	if err != nil {
+		return result, err
+	}
+	if err := observeLocally(byDate, config.Local, celebrations, year); err != nil {
+		return result, err
+	}
+
 	advent, err := eventDate(source.Events, "Advent1")
 	if err != nil {
 		return result, err
@@ -313,7 +324,9 @@ func buildProfile(config profileConfig, source *apiCalendar, year int, client *c
 				}
 			}
 			name := item.Name
-			if !config.english() {
+			if local, ok := celebrations[item.Key]; ok {
+				assigned = local.readingsFor(entry.SundayCycle)
+			} else if !config.english() {
 				if name = names.englishName(item.Key); name == "" {
 					return result, fmt.Errorf("add an English name for %s (%s) to names.json", item.Key, item.Name)
 				}

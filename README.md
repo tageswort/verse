@@ -38,6 +38,6 @@ go run ./cmd/calendar-snapshot -year 2027 -corpus /tmp/litcal
 go test ./...
 ```
 
-Build each bundled year this way. The command checks that the corpus is a clean checkout of that commit. A new year needs three additions: the links to the new calendars of France and of England and Wales in `cmd/calendar-snapshot/profiles.json`, the Easter date in `data/calendar_test.go`, and the last year in the website's `calendar.js`. The command and the tests say which one is missing.
+Build each bundled year this way. The command checks that the corpus is a clean checkout of that commit. A new year needs four additions: the `local` dates in `cmd/calendar-snapshot/profiles.json`, for celebrations that a country keeps on its own date or moves to a Sunday, the links to the new calendars of France and of England and Wales in `cmd/calendar-snapshot/profiles.json`, the Easter date in `data/calendar_test.go`, and the last year in the website's `calendar.js`. The command and the tests say which one is missing.
 
 Verse's code uses the [MIT License](LICENSE). The source documents in [data](data/SOURCES.md) describe the terms for the bundled data.
