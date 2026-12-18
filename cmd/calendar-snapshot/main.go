@@ -8,6 +8,7 @@ import (
 	"compress/gzip"
 	_ "embed"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -15,6 +16,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"time"
@@ -113,6 +115,12 @@ func build(year int, corpusDir, api, out string) error {
 	if err := json.Unmarshal(profilesJSON, &configs); err != nil {
 		return fmt.Errorf("profiles.json: %w", err)
 	}
+	if err := checkReviewURLs(configs, year); err != nil {
+		return err
+	}
+	if err := checkCorpus(corpusDir); err != nil {
+		return err
+	}
 	client := &calendarClient{base: api, year: year, loaded: make(map[string]*apiCalendar)}
 	corpus := corpusReader{root: filepath.Join(corpusDir, "jsondata/sourcedata/rite/roman")}
 
@@ -149,10 +157,68 @@ func build(year int, corpusDir, api, out string) error {
 	if err != nil {
 		return err
 	}
-	if err := writeGzip(filepath.Join(out, fmt.Sprintf("liturgy-%d.json.gz", year)), result); err != nil {
+	return writeTogether(map[string]any{
+		filepath.Join(out, fmt.Sprintf("liturgy-%d.json.gz", year)):     result,
+		filepath.Join(out, fmt.Sprintf("event-names-%d.json.gz", year)): localized,
+	})
+}
+
+// checkReviewURLs lists every calendar without a review link for the year, before anything is downloaded.
+func checkReviewURLs(configs []profileConfig, year int) error {
+	var missing []error
+	for _, config := range configs {
+		if _, err := config.reviewURL(year); err != nil {
+			missing = append(missing, fmt.Errorf("calendar %s: %w", config.ID, err))
+		}
+	}
+	return errors.Join(missing...)
+}
+
+// checkCorpus makes sure that the citations come from the revision the snapshot names.
+func checkCorpus(dir string) error {
+	git := func(arguments ...string) (string, error) {
+		output, err := exec.Command("git", append([]string{"-C", dir}, arguments...)...).Output()
+		return strings.TrimSpace(string(output)), err
+	}
+	revision, err := git("rev-parse", "HEAD")
+	if err != nil {
+		return fmt.Errorf("%s isn't a Git checkout of the citation corpus: %w", dir, err)
+	}
+	if revision != corpusRevision {
+		return fmt.Errorf("the corpus in %s is at %s, expected %s", dir, revision, corpusRevision)
+	}
+	changes, err := git("status", "--porcelain", "--", "jsondata")
+	if err != nil {
 		return err
 	}
-	return writeGzip(filepath.Join(out, fmt.Sprintf("event-names-%d.json.gz", year)), localized)
+	if changes != "" {
+		return fmt.Errorf("the corpus in %s has local changes:\n%s", dir, changes)
+	}
+	return nil
+}
+
+// writeTogether writes every file under a temporary name first and renames them only when
+// all are complete, so the calendar and its event names always come from one build.
+func writeTogether(files map[string]any) error {
+	staged := make(map[string]string, len(files))
+	defer func() {
+		for _, temporary := range staged {
+			os.Remove(temporary)
+		}
+	}()
+	for path, value := range files {
+		temporary := path + ".new"
+		staged[path] = temporary
+		if err := writeGzip(temporary, value); err != nil {
+			return err
+		}
+	}
+	for path, temporary := range staged {
+		if err := os.Rename(temporary, path); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func (config profileConfig) english() bool {

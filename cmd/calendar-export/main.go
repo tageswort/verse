@@ -5,12 +5,14 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"flag"
 	"fmt"
 	"log"
 	"os"
 	"path/filepath"
+	"slices"
 
 	"github.com/tageswort/verse/data"
 )
@@ -37,7 +39,9 @@ func export(out string) (int, error) {
 	files := make(map[string]json.RawMessage)
 	for _, year := range years {
 		var calendar struct {
-			Profiles []json.RawMessage `json:"profiles"`
+			APIVersion       string            `json:"api_version"`
+			CitationRevision string            `json:"citation_revision"`
+			Profiles         []json.RawMessage `json:"profiles"`
 		}
 		if err := data.ReadJSON(fmt.Sprintf("liturgy-%d.json.gz", year), &calendar); err != nil {
 			return 0, err
@@ -54,7 +58,12 @@ func export(out string) (int, error) {
 			if err := json.Unmarshal(content, &profile); err != nil {
 				return 0, err
 			}
-			files[filepath.Join(root, profile.ID+".json")] = content
+			// Each file says which build it comes from, so a plan made from it can say so too.
+			source, err := json.Marshal(map[string]string{"api_version": calendar.APIVersion, "citation_revision": calendar.CitationRevision})
+			if err != nil {
+				return 0, err
+			}
+			files[filepath.Join(root, profile.ID+".json")] = slices.Concat(source[:len(source)-1], []byte(","), bytes.TrimLeft(content, " \t\r\n{"))
 		}
 		for language, content := range names {
 			files[filepath.Join(root, "names", language+".json")] = content

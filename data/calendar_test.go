@@ -15,6 +15,7 @@ type calendarFile struct {
 			Events []struct {
 				Key      string         `json:"key"`
 				Name     string         `json:"name"`
+				Rank     int            `json:"rank"`
 				Readings map[string]any `json:"readings"`
 			} `json:"events"`
 		} `json:"days"`
@@ -42,6 +43,13 @@ var expectedDates = map[string]struct{ epiphanyOn6January, ascensionOnThursday, 
 	"pt":                    {false, false, true},
 	"us":                    {false, false, false},
 	"us-ascension-thursday": {false, true, false},
+}
+
+// Sundays whose highest celebration has no citations in the source. The Liturgy Helper
+// can't prepare them until the readings of that celebration are added after a review.
+var sundaysWithoutReadings = map[string]string{
+	"nl 2026-10-25": "VerjaardagWijdingKerken",
+	"nl 2027-11-07": "Willibrord",
 }
 
 func TestTransferredSolemnities(t *testing.T) {
@@ -92,6 +100,26 @@ func checkSolemnities(t *testing.T, year int, easter time.Time) {
 			}
 			if !hasReadings {
 				t.Errorf("%s has no readings on %s", profile.ID, day.Date)
+			}
+		}
+		for _, day := range profile.Days {
+			date, err := time.Parse(time.DateOnly, day.Date)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if date.Weekday() != time.Sunday || len(day.Events) == 0 {
+				continue
+			}
+			// The website shows the first event of the highest rank.
+			primary := day.Events[0]
+			for _, event := range day.Events[1:] {
+				if event.Rank > primary.Rank {
+					primary = event
+				}
+			}
+			known, isKnown := sundaysWithoutReadings[profile.ID+" "+day.Date]
+			if missing := len(primary.Readings) == 0; missing != isKnown || isKnown && known != primary.Key {
+				t.Errorf("%s %s: readings of %s missing: %t, listed as missing: %q", profile.ID, day.Date, primary.Key, missing, known)
 			}
 		}
 		rule := expectedDates[profile.ID]
