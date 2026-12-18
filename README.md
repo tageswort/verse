@@ -6,7 +6,7 @@ Callers can calculate weighted themes in their own code and pass the values to V
 
 ## PostgreSQL data
 
-The seed bundles the World English Bible (Catholic) and Roman Rite calendar baselines for 18 countries in 2026 and 2027, with event names in eight languages. See [data sources and coverage](data/SOURCES.md).
+The seed bundles the World English Bible (Catholic) and Roman Rite calendar baselines for 18 countries in 2026 and 2027, with event names in nine languages. See [data sources and coverage](data/SOURCES.md).
 
 The schema keys Bible text by edition, book, chapter, and verse. Calendar days use a profile and civil date, with the events and reading options in a JSONB column. Reviewed themes and published reflections have their own tables. Both can cover several verses of a chapter, with `last_verse` marking the end of the passage. A published reflection has one row per profile, date, and language and carries the verse text as published.
 

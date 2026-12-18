@@ -150,7 +150,7 @@ func TestEventNamesCoverSharedCalendar(t *testing.T) {
 		if err := ReadJSON(fmt.Sprintf("event-names-%d.json.gz", year), &names); err != nil {
 			t.Fatal(err)
 		}
-		for _, language := range []string{"de", "es", "fr", "id", "it", "nl", "pt"} {
+		for _, language := range []string{"de", "es", "fil", "fr", "id", "it", "nl", "pt"} {
 			for _, profile := range calendar.Profiles {
 				// Local observances in these countries may stay in English.
 				if profile.Country == "US" || profile.Country == "CA" || profile.Country == "NL" && language != "nl" {

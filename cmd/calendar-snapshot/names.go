@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -21,6 +22,8 @@ type languageNames struct {
 	// Weekdays, Monday to Saturday, and Patterns name the weekdays of each season.
 	Weekdays []string          `json:"weekdays"`
 	Patterns map[string]string `json:"patterns"`
+	// Ordinals count weeks and days from the first, for languages that do not write "2nd" with a number alone.
+	Ordinals []string `json:"ordinals"`
 	// Rules correct recurring wording in the corpus. Names replace single entries.
 	Rules [][2]string       `json:"rules"`
 	Names map[string]string `json:"names"`
@@ -188,7 +191,7 @@ func (config languageNames) weekday(key string) string {
 			}
 			day = config.Weekdays[index]
 		}
-		return strings.NewReplacer("{day}", day, "{n}", number, "{roman}", roman(number)).Replace(config.Patterns[pattern])
+		return strings.NewReplacer("{day}", day, "{n}", number, "{nth}", config.ordinal(number), "{roman}", roman(number)).Replace(config.Patterns[pattern])
 	}
 	if match := sunday.FindStringSubmatch(key); match != nil {
 		return fill(strings.TrimSuffix(match[1], "Sunday")+"Sunday", "", match[2])
@@ -220,6 +223,14 @@ func (config languageNames) weekday(key string) string {
 		return config.Patterns["SaturdayMary"]
 	}
 	return ""
+}
+
+// ordinal writes a number the way the language counts, as in "Ika-4 na Linggo".
+func (config languageNames) ordinal(number string) string {
+	if value, err := strconv.Atoi(number); err == nil && value >= 1 && value <= len(config.Ordinals) {
+		return config.Ordinals[value-1]
+	}
+	return number
 }
 
 // roman writes week numbers the way some languages print them, as in "Pekan Biasa XXXIV".
