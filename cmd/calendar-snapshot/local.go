@@ -18,6 +18,8 @@ type localCelebration struct {
 	Name     string              `json:"name"`
 	Rank     int                 `json:"rank"`
 	Readings map[string]readings `json:"readings"`
+	// KeepsSecondReading is for a celebration that takes the second reading from the Sunday it replaces.
+	KeepsSecondReading bool `json:"keeps_second_reading"`
 }
 
 func (celebration localCelebration) readingsFor(cycle string) readings {
@@ -25,6 +27,23 @@ func (celebration localCelebration) readingsFor(cycle string) readings {
 		return assigned
 	}
 	return celebration.Readings[""]
+}
+
+// withSecondReading returns the readings with the second one of a Sunday.
+func (assigned readings) withSecondReading(sunday readings) (readings, error) {
+	const label = "second_reading"
+	at := slices.IndexFunc(sunday, func(item reading) bool { return item.label == label })
+	if at < 0 {
+		return nil, fmt.Errorf("the Sunday has no second reading")
+	}
+	changed := slices.Clone(assigned)
+	for i, item := range changed {
+		if item.label == label {
+			changed[i] = sunday[at]
+			return changed, nil
+		}
+	}
+	return nil, fmt.Errorf("the celebration has no second reading")
 }
 
 func localCelebrations() (map[string]localCelebration, error) {
@@ -54,7 +73,7 @@ func observeLocally(byDate map[string][]apiEvent, observed map[string]string, ce
 			return fmt.Errorf("no events on %s", date)
 		}
 		if local, ok := celebrations[key]; ok {
-			moved[date] = []apiEvent{{Key: key, Name: local.Name, Grade: local.Rank, Date: date, Season: byDate[date][0].Season}}
+			moved[date] = []apiEvent{{Key: key, Name: local.Name, Grade: local.Rank, Date: date, Season: byDate[date][0].Season, replaces: byDate[date][0].Key}}
 			continue
 		}
 		original := ""

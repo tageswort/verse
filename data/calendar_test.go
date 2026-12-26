@@ -66,6 +66,7 @@ var localCelebrations = map[string]string{
 	"gb-england-wales 2026-08-16": "Assumption", "gb-england-wales 2026-08-15": "OrdWeekday19Saturday",
 	"gb-england-wales 2027-10-31": "AllSaints", "gb-england-wales 2027-11-01": "OrdWeekday31Monday",
 	"id 2026-08-16": "Assumption", "id 2026-08-15": "OrdWeekday19Saturday",
+	"mx 2026-12-12": "GuadalupePatronMexico", "mx 2027-12-12": "GuadalupePatronMexico",
 	"ph 2026-01-18": "SantoNino", "ph 2027-01-17": "SantoNino",
 	"pt 2027-02-07": "FiveWoundsLord",
 }
@@ -96,6 +97,32 @@ func TestLocalCelebrations(t *testing.T) {
 	}
 	if found != len(localCelebrations) {
 		t.Errorf("found %d of %d days", found, len(localCelebrations))
+	}
+}
+
+// A solemnity on a Sunday of Advent keeps the second reading of that Sunday, as the bishops of Mexico decreed for 2021.
+func TestGuadalupeOnASundayOfAdvent(t *testing.T) {
+	expected := map[int]string{2026: "Galatians 4:4-7", 2027: "Philippians 4:4-7"}
+	for year, reading := range expected {
+		var calendar calendarFile
+		if err := ReadJSON(fmt.Sprintf("liturgy-%d.json.gz", year), &calendar); err != nil {
+			t.Fatal(err)
+		}
+		found := false
+		for _, profile := range calendar.Profiles {
+			for _, day := range profile.Days {
+				if profile.ID != "mx" || day.Date != fmt.Sprintf("%d-12-12", year) {
+					continue
+				}
+				found = true
+				if got := day.Events[0].Readings["second_reading"]; got != reading {
+					t.Errorf("%s: expected %s, got %v", day.Date, reading, got)
+				}
+			}
+		}
+		if !found {
+			t.Errorf("no 12 December %d in the calendar of Mexico", year)
+		}
 	}
 }
 

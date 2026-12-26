@@ -36,3 +36,30 @@ func TestEnglishOrdinals(t *testing.T) {
 		}
 	}
 }
+
+func TestSecondReadingOfTheSunday(t *testing.T) {
+	assigned := readings{{label: "first_reading", citation: "Isaiah 7:10-14"}, {label: "second_reading", citation: "Galatians 4:4-7"}}
+	sunday := readings{{label: "second_reading", citation: "Philippians 4:4-7"}}
+	changed, err := assigned.withSecondReading(sunday)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if changed[0].citation != "Isaiah 7:10-14" || changed[1].citation != "Philippians 4:4-7" {
+		t.Errorf("got %+v", changed)
+	}
+	if assigned[1].citation != "Galatians 4:4-7" {
+		t.Error("the readings of the celebration itself changed")
+	}
+	if _, err := assigned.withSecondReading(readings{}); err == nil {
+		t.Error("expected an error without a second reading on the Sunday")
+	}
+}
+
+func TestTheTwoIsidores(t *testing.T) {
+	if got := eventKey("StIsidore", "2027-05-15"); got != "StIsidoreFarmer" {
+		t.Errorf("15 May: got %s", got)
+	}
+	if got := eventKey("StIsidore", "2027-04-04"); got != "StIsidore" {
+		t.Errorf("4 April: got %s", got)
+	}
+}

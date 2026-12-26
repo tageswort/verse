@@ -90,6 +90,7 @@
   {
     "id": "mx", "country": "MX", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "THURSDAY",
+    "local": {"2026-12-12": "GuadalupePatronMexico", "2027-12-12": "GuadalupePatronMexico"},
     "review_url": "https://gcatholic.org/calendar/{year}/MX-es"
   },
   {

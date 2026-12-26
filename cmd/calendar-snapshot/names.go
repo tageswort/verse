@@ -27,6 +27,8 @@ type languageNames struct {
 	// Rules correct recurring wording in the corpus. Names replace single entries.
 	Rules [][2]string       `json:"rules"`
 	Names map[string]string `json:"names"`
+	// Corrections replace English names that are out of date in the source, in every calendar.
+	Corrections map[string]string `json:"corrections"`
 }
 
 type nameBuilder struct {
@@ -54,14 +56,18 @@ func newNameBuilder(corpus corpusReader, client *calendarClient) (*nameBuilder, 
 func (names *nameBuilder) addEnglish(calendar *apiCalendar) {
 	for _, item := range calendar.Events {
 		if names.english[item.Key] == "" {
-			names.english[item.Key] = item.Name
+			names.english[item.Key] = sourceMark.ReplaceAllString(item.Name, "")
 		}
 	}
 }
 
+func (names *nameBuilder) corrections() map[string]string {
+	return names.languages["en"].Corrections
+}
+
 // englishName names an event of a calendar that the API only publishes in another language.
 func (names *nameBuilder) englishName(key string) string {
-	return cmp.Or(names.languages["en"].Names[key], names.english[key], names.corpusEnglish[key])
+	return cmp.Or(names.corrections()[key], names.languages["en"].Names[key], names.english[key], names.corpusEnglish[key])
 }
 
 // localize names every bundled event it can. Readers see the English name for the rest.

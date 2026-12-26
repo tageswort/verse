@@ -9,6 +9,11 @@
       "Verkondigers": "All Holy Preachers of the Faith in the Netherlands",
       "Willibrord": "Saint Willibrord, Bishop, Patron of the Dutch Church Province",
       "StBenedict": "Saint Benedict, Abbot, Patron of Europe"
+    },
+    "corrections": {
+      "JuniperoSerra": "Saint Junípero Serra, Priest",
+      "KateriTekakwitha": "Saint Kateri Tekakwitha, Virgin",
+      "BlMarieLeonieParadis": "Saint Marie-Léonie Paradis, Virgin"
     }
   },
   "de": {
@@ -139,7 +144,9 @@
       "Willibrord": "Hl. Willibrord, Bischof, Glaubensbote",
       "SantoNino": "Fest des Heiligen Kindes Jesus (Santo Niño)",
       "FiveWoundsLord": "Die Fünf Wunden des Herrn",
-      "StJamesPatronSpain": "Hl. Jakobus, Apostel, Patron Spaniens"
+      "StJamesPatronSpain": "Hl. Jakobus, Apostel, Patron Spaniens",
+      "StIsidoreFarmer": "Hl. Isidor, Bauer",
+      "GuadalupePatronMexico": "Unsere Liebe Frau von Guadalupe"
     }
   },
   "es": {
@@ -245,7 +252,68 @@
       "JesusChristEternalHighPriest": "Jesucristo, Sumo y Eterno Sacerdote",
       "SantoNino": "El Santo Niño Jesús",
       "FiveWoundsLord": "Las Cinco Llagas del Señor",
-      "StJamesPatronSpain": "Santiago, apóstol, patrono de España"
+      "StJamesPatronSpain": "Santiago, apóstol, patrono de España",
+      "StIsidoreFarmer": "San Isidro Labrador",
+      "GuadalupePatronMexico": "Nuestra Señora de Guadalupe",
+      "Easter2": "Domingo II de Pascua o de la Divina Misericordia",
+      "Christmas2": "Domingo II después de Navidad",
+      "StCatherineSiena": "Santa Catalina de Siena, virgen y doctora de la Iglesia",
+      "StThereseChildJesus": "Santa Teresa del Niño Jesús, virgen y doctora de la Iglesia",
+      "StTeresaJesus": "Santa Teresa de Jesús, virgen y doctora de la Iglesia",
+      "StElizabethHungary": "Santa Isabel de Hungría, religiosa",
+      "StJeromeEmiliani": "San Jerónimo Emiliani, presbítero",
+      "SacredHeart": "Sagrado Corazón de Jesús",
+      "StAnsgar": "San Óscar, obispo",
+      "StWenceslaus": "San Wenceslao, mártir",
+      "StJohnKanty": "San Juan Cancio, presbítero",
+      "OurLadyOfLoreto": "Nuestra Señora de Loreto",
+      "Advent1": "Domingo I de Adviento",
+      "Advent2": "Domingo II de Adviento",
+      "Advent3": "Domingo III de Adviento (Gaudete)",
+      "Advent4": "Domingo IV de Adviento",
+      "StGregoryNarek": "San Gregorio de Narek, abad y doctor de la Iglesia",
+      "StsPeterPaulAp": "San Pedro y San Pablo, apóstoles",
+      "StsPhilipJames": "Santos Felipe y Santiago, apóstoles",
+      "StElizabethSeton": "Santa Isabel Ana Seton, religiosa",
+      "StJohnNeumann": "San Juan Nepomuceno Neumann, obispo",
+      "StAndreBessette": "San Andrés Bessette, religioso",
+      "PrayerUnborn": "Día de oración por la protección legal de la criatura en el vientre materno",
+      "StKatharineDrexel": "Santa Catalina Drexel, virgen",
+      "StDamienVeuster": "San Damián de Veuster, presbítero",
+      "JuniperoSerra": "San Junípero Serra, presbítero",
+      "KateriTekakwitha": "Santa Kateri Tekakwitha, virgen",
+      "MarieDurocher": "Beata María Rosa Durocher, virgen",
+      "StFrancesXCabrini": "Santa Francisca Javier Cabrini, virgen",
+      "StRoseDuchesne": "Santa Rosa Philippine Duchesne, virgen",
+      "MiguelPro": "Beato Miguel Agustín Pro, presbítero y mártir",
+      "ThanksgivingDay": "Día de Acción de Gracias",
+      "IndependenceDay": "Día de la Independencia de los Estados Unidos",
+      "StMargueriteBourgeoys": "Santa Margarita Bourgeoys, virgen",
+      "BlMarieAnneBlondin": "Beata María Ana Blondin, virgen",
+      "StMariedelIncarnation": "Santa María de la Encarnación, religiosa",
+      "BlMarieLeonieParadis": "Santa María Leonia Paradis, virgen",
+      "StFrancoisdeLaval": "San Francisco de Laval, obispo",
+      "BlCatherinedeSaintAugustin": "Beata Catalina de San Agustín, virgen",
+      "StEugenedeMazenod": "San Eugenio de Mazenod, obispo",
+      "BlNykytaBudkaVasylVelychkowsky": "Beatos Nykyta Budka y Vasyl Velychkowsky, obispos y mártires",
+      "CanadaDay": "Día de Canadá",
+      "BlFredericJanssoone": "Beato Federico Janssoone, presbítero",
+      "BlAndreGrasset": "Beato Andrés Grasset, presbítero y mártir",
+      "BlDinaBelanger": "Beata Dina Bélanger, virgen",
+      "LabourDay": "Día del Trabajo",
+      "BlEmilieTavernierGamelin": "Beata Emilia Tavernier-Gamelin, religiosa",
+      "BlMarieRoseDurocher": "Beata María Rosa Durocher, virgen",
+      "StMargueritedYouville": "Santa Margarita d’Youville, religiosa",
+      "DedicationUnknown": "Dedicación de las iglesias consagradas cuya fecha de consagración se desconoce",
+      "RemembranceDay": "Día del Recuerdo",
+      "HLidwina": "Santa Liduvina, virgen",
+      "MartelarenGorcum": "Santos Mártires de Gorcum",
+      "Brandsma": "San Tito Brandsma, presbítero y mártir",
+      "VerjaardagWijdingKerken": "Dedicación de las iglesias cuya fecha de consagración se desconoce",
+      "Verkondigers": "Todos los santos predicadores de la fe en los Países Bajos",
+      "Willibrord": "San Willibrordo, obispo, patrono de la provincia eclesiástica neerlandesa",
+      "OurLadyofGoodCounsel": "Nuestra Señora del Buen Consejo",
+      "BlLouisZephirinMoreau": "Beato Louis-Zéphirin Moreau, obispo"
     }
   },
   "pt": {
@@ -354,7 +422,9 @@
       "JesusChristEternalHighPriest": "Jesus Cristo, Sumo e Eterno Sacerdote",
       "SantoNino": "O Santo Menino Jesus (Santo Niño)",
       "FiveWoundsLord": "Cinco Chagas do Senhor",
-      "StJamesPatronSpain": "São Tiago, apóstolo, padroeiro de Espanha"
+      "StJamesPatronSpain": "São Tiago, apóstolo, padroeiro de Espanha",
+      "StIsidoreFarmer": "Santo Isidro Lavrador",
+      "GuadalupePatronMexico": "Nossa Senhora de Guadalupe"
     }
   },
   "fr": {
@@ -373,7 +443,9 @@
       "OrdWeekday13Monday": "Lundi de la Treizième Semaine du Temps Ordinaire",
       "OrdWeekday13Tuesday": "Mardi de la Treizième Semaine du Temps Ordinaire",
       "OrdWeekday19Saturday": "Samedi de la Dix-neuvième Semaine du Temps Ordinaire",
-      "OrdWeekday31Monday": "Lundi de la Trente-et-unième Semaine du Temps Ordinaire"
+      "OrdWeekday31Monday": "Lundi de la Trente-et-unième Semaine du Temps Ordinaire",
+      "StIsidoreFarmer": "Saint Isidore le Laboureur",
+      "GuadalupePatronMexico": "Bienheureuse Vierge Marie de Guadaloupé"
     }
   },
   "it": {
@@ -389,7 +461,9 @@
       "OrdWeekday13Monday": "Lunedì della Tredicesima Settimana del Tempo Ordinario",
       "OrdWeekday13Tuesday": "Martedì della Tredicesima Settimana del Tempo Ordinario",
       "OrdWeekday19Saturday": "Sabato della Diciannovesima Settimana del Tempo Ordinario",
-      "OrdWeekday31Monday": "Lunedì della Trentunesima Settimana del Tempo Ordinario"
+      "OrdWeekday31Monday": "Lunedì della Trentunesima Settimana del Tempo Ordinario",
+      "StIsidoreFarmer": "Sant’Isidoro, agricoltore",
+      "GuadalupePatronMexico": "Beata Vergine Maria di Guadalupe"
     }
   },
   "nl": {
@@ -408,7 +482,9 @@
       "OrdWeekday13Monday": "Maandag in de Dertiende week door het jaar",
       "OrdWeekday13Tuesday": "Dinsdag in de Dertiende week door het jaar",
       "OrdWeekday19Saturday": "Zaterdag in de Negentiende week door het jaar",
-      "OrdWeekday31Monday": "Maandag in de Een­en­dertigste week door het jaar"
+      "OrdWeekday31Monday": "Maandag in de Een­en­dertigste week door het jaar",
+      "StIsidoreFarmer": "H. Isidorus, landbouwer",
+      "GuadalupePatronMexico": "H. Maagd Maria van Guadalupe"
     }
   },
   "id": {
@@ -677,7 +753,9 @@
       "Visitation": "Pesta Santa Perawan Maria Mengunjungi Elisabet",
       "SantoNino": "Pesta Kanak-kanak Yesus (Santo Niño)",
       "FiveWoundsLord": "Lima Luka Tuhan",
-      "StJamesPatronSpain": "Hari Raya Santo Yakobus, Rasul, Pelindung Spanyol"
+      "StJamesPatronSpain": "Hari Raya Santo Yakobus, Rasul, Pelindung Spanyol",
+      "StIsidoreFarmer": "St. Isidorus Petani",
+      "GuadalupePatronMexico": "Santa Perawan Maria dari Guadalupe"
     }
   },
   "fil": {
@@ -903,7 +981,6 @@
       "StIgnatiusAntioch": "San Ignacio ng Antioquia, obispo at martir",
       "StIgnatiusLoyola": "San Ignacio ng Loyola, pari",
       "StIrenaeus": "San Irineo, obispo, martir at pantas ng Simbahan",
-      "StIsidore": "San Isidro Labrador",
       "StJamesAp": "Kapistahan ni Apostol Santiago",
       "StJamesPatronSpain": "Dakilang Kapistahan ni Apostol Santiago, patron ng Espanya",
       "StJaneFrancesDeChantal": "Santa Juana Francisca de Chantal, namanata sa Diyos",
@@ -1024,7 +1101,9 @@
       "VerjaardagWijdingKerken": "Pagtatalaga ng mga Simbahang Hindi Alam ang Petsa ng Pagtatalaga",
       "Verkondigers": "Lahat ng Banal na Tagapangaral ng Pananampalataya sa Netherlands",
       "Visitation": "Kapistahan ng Pagdalaw ng Mahal na Birheng Maria",
-      "Willibrord": "San Willibrord, obispo"
+      "Willibrord": "San Willibrord, obispo",
+      "StIsidoreFarmer": "San Isidro Labrador",
+      "GuadalupePatronMexico": "Mahal na Birhen ng Guadalupe"
     }
   }
 }

@@ -5,6 +5,7 @@
 package main
 
 import (
+	"cmp"
 	"compress/gzip"
 	_ "embed"
 	"encoding/json"
@@ -18,6 +19,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"time"
 )
@@ -89,6 +91,8 @@ type apiEvent struct {
 	Season   string          `json:"liturgical_season"`
 	Vigil    bool            `json:"is_vigil_mass"`
 	Readings json.RawMessage `json:"readings"`
+	// replaces is the key of the day's first event when a local celebration takes its place.
+	replaces string
 }
 
 type apiCalendar struct {
@@ -323,19 +327,36 @@ func buildProfile(config profileConfig, source *apiCalendar, year int, client *c
 					assigned = fallback.withoutBlanks()
 				}
 			}
-			name := item.Name
+			name := cmp.Or(names.corrections()[item.Key], sourceMark.ReplaceAllString(item.Name, ""))
 			if local, ok := celebrations[item.Key]; ok {
 				assigned = local.readingsFor(entry.SundayCycle)
+				if local.KeepsSecondReading && date.Weekday() == time.Sunday {
+					if assigned, err = assigned.withSecondReading(citations[item.replaces]); err != nil {
+						return result, fmt.Errorf("%s on %s: %w", item.Key, key, err)
+					}
+				}
 			} else if !config.english() {
 				if name = names.englishName(item.Key); name == "" {
 					return result, fmt.Errorf("add an English name for %s (%s) to names.json", item.Key, item.Name)
 				}
 			}
-			entry.Events = append(entry.Events, event{Key: item.Key, Name: name, Rank: item.Grade, Readings: assigned})
+			entry.Events = append(entry.Events, event{Key: eventKey(item.Key, key), Name: name, Rank: item.Grade, Readings: assigned})
 		}
 		result.Days = append(result.Days, entry)
 	}
 	return result, nil
+}
+
+// sourceMark is the country that the source writes in front of some names, as in "[ US ] Saint John Neumann".
+var sourceMark = regexp.MustCompile(`^\[ [A-Z]+ \] `)
+
+// eventKey tells two saints apart that share a key in the source: Isidore of Seville, and Isidore the
+// Farmer, whom the United States keep on 15 May.
+func eventKey(key, date string) string {
+	if key == "StIsidore" && strings.HasSuffix(date, "-05-15") {
+		return "StIsidoreFarmer"
+	}
+	return key
 }
 
 func groupByDate(events []apiEvent) map[string][]apiEvent {
