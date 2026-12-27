@@ -329,7 +329,7 @@ func TestEventNamesCoverSharedCalendar(t *testing.T) {
 			}
 			for _, profile := range calendar.Profiles {
 				// Local observances in these countries may stay in English where no one has checked the language yet.
-				checked := language != "nl" && language != "pt"
+				checked := language != "pt"
 				if !checked && (profile.Country == "US" || profile.Country == "CA" || profile.Country == "NL" && language != "nl") {
 					continue
 				}
