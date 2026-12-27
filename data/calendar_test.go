@@ -7,18 +7,22 @@ import (
 	"time"
 )
 
+type calendarEvent struct {
+	Key      string                                           `json:"key"`
+	Name     string                                           `json:"name"`
+	Rank     int                                              `json:"rank"`
+	Readings map[string]any                                   `json:"readings"`
+	Sources  map[string]struct{ Name, Publisher, URL string } `json:"reading_sources"`
+	Weekday  bool                                             `json:"weekday_readings"`
+}
+
 type calendarFile struct {
 	Profiles []struct {
 		ID      string `json:"id"`
 		Country string `json:"country"`
 		Days    []struct {
-			Date   string `json:"date"`
-			Events []struct {
-				Key      string         `json:"key"`
-				Name     string         `json:"name"`
-				Rank     int            `json:"rank"`
-				Readings map[string]any `json:"readings"`
-			} `json:"events"`
+			Date   string          `json:"date"`
+			Events []calendarEvent `json:"events"`
 		} `json:"days"`
 	} `json:"profiles"`
 }
@@ -198,7 +202,7 @@ func TestRegionalCalendars(t *testing.T) {
 func TestBelgiumAndPhilippines(t *testing.T) {
 	expected := map[string]string{
 		"be 2026-02-06": "OrdWeekday4Friday 0, StAmand 3",
-		"be 2026-02-07": "StsPaulMiki 3",
+		"be 2026-02-07": "OrdWeekday4Saturday 0, StsPaulMiki 3",
 		"be 2027-02-06": "OrdWeekday4Saturday 0, StAmand 3",
 		"be 2027-02-07": "OrdSunday5 5",
 		"be 2026-05-10": "Easter6 7",
@@ -239,6 +243,81 @@ func TestBelgiumAndPhilippines(t *testing.T) {
 	}
 	if len(expected) > 0 {
 		t.Errorf("not in the calendar: %v", expected)
+	}
+}
+
+// A memorial that takes the readings of the weekday names no others, and the weekday beside it has them.
+func TestWeekdayReadingsOfMemorials(t *testing.T) {
+	expected := map[string]string{
+		"be 2026-02-06": "Sirach 47:2-11 | Mark 6:14-29", "be 2026-02-07": "1 Kings 3:4-13 | Mark 6:30-34", "be 2026-11-03": "Philippians 2:5-11 | Luke 14:15-24",
+		"be 2027-02-06": "Hebrews 13:15-17, 20-21 | Mark 6:30-34", "be 2027-05-10": "Acts 19:1-8 | John 16:29-33", "be 2027-11-03": "Romans 13:8-10 | Luke 14:25-33",
+	}
+	eachEvent(t, func(where string, item calendarEvent, day []calendarEvent) {
+		if !item.Weekday {
+			return
+		}
+		if len(day) != 2 || day[0].Rank != 0 || len(item.Readings) > 0 {
+			t.Fatalf("%s: %s needs one weekday beside it and no readings of its own", where, item.Key)
+		}
+		if got := fmt.Sprintf("%v | %v", day[0].Readings["first_reading"], day[0].Readings["gospel"]); got != expected[where] {
+			t.Errorf("%s: expected %s, got %s", where, expected[where], got)
+		}
+		delete(expected, where)
+	})
+	if len(expected) > 0 {
+		t.Errorf("no memorial with the readings of the weekday: %v", expected)
+	}
+}
+
+// The three published sets for Saint Pedro Calungsod stay together, each with its source.
+func TestReadingSetsOfCalungsod(t *testing.T) {
+	expected := map[string]string{
+		"schema_one":   "Sirach 51:1-8 | Psalm 34:2-3, 4-5, 6-7, 8-9 | <nil> | Luke 9:23-26 | Archdiocese of Manila",
+		"schema_two":   "Sirach 51:1-8 | Psalm 124:2-3, 4-5, 7b-8 | 2 Corinthians 6:4-10 | John 12:24-26 | Diocese of Cubao",
+		"schema_three": "Wisdom 3:1-9 | Psalm 34:2-3, 4-5, 6-7, 8-9 | <nil> | Matthew 10:28-33 | ",
+	}
+	found := 0
+	eachEvent(t, func(where string, item calendarEvent, _ []calendarEvent) {
+		if len(item.Sources) > 0 && len(item.Sources) != len(item.Readings) {
+			t.Errorf("%s: %s has %d sets and %d sources", where, item.Key, len(item.Readings), len(item.Sources))
+		}
+		if item.Key != "StPedroCalungsod" {
+			return
+		}
+		found++
+		for label, want := range expected {
+			set, _ := item.Readings[label].(map[string]any)
+			source := item.Sources[label]
+			got := fmt.Sprintf("%v | %v | %v | %v | %s", set["first_reading"], set["responsorial_psalm"], set["second_reading"], set["gospel"], source.Name)
+			if got != want || !strings.HasPrefix(source.URL, "https://") || source.Publisher == "" {
+				t.Errorf("%s %s: expected %s, got %s from %q", where, label, want, got, source.URL)
+			}
+		}
+	})
+	if found != 2 {
+		t.Errorf("found him %d times", found)
+	}
+}
+
+// eachEvent goes through every event of both years with the profile and date it stands on.
+func eachEvent(t *testing.T, check func(where string, item calendarEvent, day []calendarEvent)) {
+	t.Helper()
+	years, err := Years()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, year := range years {
+		var calendar calendarFile
+		if err := ReadJSON(fmt.Sprintf("liturgy-%d.json.gz", year), &calendar); err != nil {
+			t.Fatal(err)
+		}
+		for _, profile := range calendar.Profiles {
+			for _, day := range profile.Days {
+				for _, item := range day.Events {
+					check(profile.ID+" "+day.Date, item, day.Events)
+				}
+			}
+		}
 	}
 }
 

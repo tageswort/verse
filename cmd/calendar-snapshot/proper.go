@@ -27,8 +27,17 @@ type properDay struct {
 	Rank int    `json:"rank"`
 	// Readings are given only when the regional lectionary has others than the general one.
 	Readings readings `json:"readings"`
-	// Weekday keeps the weekday beside a memorial that has no readings of its own here, so the day has some.
+	// Sources names where each set comes from when the readings are several complete sets.
+	Sources map[string]readingSource `json:"sources"`
+	// Weekday is for a memorial with the readings of the weekday, which stays beside it with them.
 	Weekday bool `json:"weekday"`
+}
+
+// readingSource says who uses a set of readings, if that is known, and where it is published.
+type readingSource struct {
+	Name      string `json:"name,omitempty"`
+	Publisher string `json:"publisher"`
+	URL       string `json:"url"`
 }
 
 func properCalendars() (map[string][]properDay, error) {
@@ -76,7 +85,8 @@ func observeProper(byDate map[string][]apiEvent, days []properDay, year int, nam
 		if highest > proper.Rank && highest >= memorial {
 			continue
 		}
-		item := apiEvent{Key: proper.Key, Name: name(proper.Key), Grade: proper.Rank, Date: date, Season: events[0].Season, regional: proper.Readings}
+		item := apiEvent{Key: proper.Key, Name: name(proper.Key), Grade: proper.Rank, Date: date, Season: events[0].Season,
+			regional: proper.Readings, sources: proper.Sources, weekdayReadings: proper.Weekday}
 		if item.Name == "" {
 			return fmt.Errorf("%s has no English name", proper.Key)
 		}

@@ -83,6 +83,10 @@ type event struct {
 	Name     string   `json:"name"`
 	Rank     int      `json:"rank"`
 	Readings readings `json:"readings,omitempty"`
+	// ReadingSources belongs to readings that are several complete sets, by the label of the set.
+	ReadingSources map[string]readingSource `json:"reading_sources,omitempty"`
+	// WeekdayReadings marks a memorial that uses the readings of the weekday listed beside it.
+	WeekdayReadings bool `json:"weekday_readings,omitempty"`
 }
 
 type apiEvent struct {
@@ -97,6 +101,9 @@ type apiEvent struct {
 	replaces string
 	// regional holds the readings of a regional lectionary when they differ from the general ones.
 	regional readings
+	sources  map[string]readingSource
+	// weekdayReadings leaves the readings to the weekday, also when the general calendar suggests others.
+	weekdayReadings bool
 }
 
 type apiCalendar struct {
@@ -360,7 +367,11 @@ func buildProfile(config profileConfig, source *apiCalendar, year int, client *c
 					return result, fmt.Errorf("add an English name for %s (%s) to names.json", item.Key, item.Name)
 				}
 			}
-			entry.Events = append(entry.Events, event{Key: eventKey(item.Key, key), Name: name, Rank: item.Grade, Readings: assigned})
+			if item.weekdayReadings {
+				assigned = nil
+			}
+			entry.Events = append(entry.Events, event{Key: eventKey(item.Key, key), Name: name, Rank: item.Grade, Readings: assigned,
+				ReadingSources: item.sources, WeekdayReadings: item.weekdayReadings})
 		}
 		entry.Events = withoutReplaced(entry.Events)
 		result.Days = append(result.Days, entry)

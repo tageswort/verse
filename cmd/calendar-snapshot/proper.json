@@ -48,7 +48,7 @@
   ],
   "belgium": [
     { "key": "StAmand", "day": "02-06", "rank": 3, "weekday": true },
-    { "key": "StsPaulMiki", "day": "02-07", "rank": 3 },
+    { "key": "StsPaulMiki", "day": "02-07", "rank": 3, "weekday": true },
     { "key": "StDamienVeuster", "day": "05-10", "rank": 3, "weekday": true },
     { "key": "StHubert", "day": "11-03", "rank": 3, "weekday": true }
   ],
@@ -57,7 +57,16 @@
       "readings": { "first_reading": "Numbers 21:4b-9", "responsorial_psalm": "Psalm 78:1bc-2, 34-35, 36-37, 38", "second_reading": "Philippians 2:6-11", "gospel": "John 3:13-17" } },
     { "key": "StsLawrenceRuiz", "day": "09-28", "rank": 4 },
     { "key": "StPedroCalungsod", "day": "10-21", "rank": 4,
-      "readings": { "first_reading": "Sirach 51:1-8|Wisdom 3:1-9", "responsorial_psalm": "Psalm 34:2-3, 4-5, 6-7, 8-9|Psalm 124:2-3, 4-5, 7b-8", "gospel_acclamation": "Matthew 5:10", "gospel": "Luke 9:23-26|John 12:24-26|Matthew 10:28-33" } }
+      "readings": {
+        "schema_one": { "first_reading": "Sirach 51:1-8", "responsorial_psalm": "Psalm 34:2-3, 4-5, 6-7, 8-9", "gospel_acclamation": "Matthew 5:10", "gospel": "Luke 9:23-26" },
+        "schema_two": { "first_reading": "Sirach 51:1-8", "responsorial_psalm": "Psalm 124:2-3, 4-5, 7b-8", "second_reading": "2 Corinthians 6:4-10", "gospel_acclamation": "Matthew 5:10", "gospel": "John 12:24-26" },
+        "schema_three": { "first_reading": "Wisdom 3:1-9", "responsorial_psalm": "Psalm 34:2-3, 4-5, 6-7, 8-9", "gospel_acclamation": "Matthew 5:10", "gospel": "Matthew 10:28-33" }
+      },
+      "sources": {
+        "schema_one": { "name": "Archdiocese of Manila", "publisher": "Awit at Papuri", "url": "https://www.awitatpapuri.com/2026/10/21/miyerkules-oktubre-21-2026b/" },
+        "schema_two": { "name": "Diocese of Cubao", "publisher": "Awit at Papuri", "url": "https://www.awitatpapuri.com/2026/10/21/miyerkules-oktubre-21-2026/" },
+        "schema_three": { "publisher": "Awit at Papuri", "url": "https://www.awitatpapuri.com/2026/10/21/miyerkules-oktubre-21-2026-2/" }
+      } }
   ],
   "canada": [
     { "key": "StsCosmasDamian", "day": "09-25", "rank": 2 },
