@@ -194,6 +194,30 @@ func TestRegionalCalendars(t *testing.T) {
 	}
 }
 
+// Belgium keeps Saint Damien as a memorial with the readings of the weekday. In 2026 his day is a Sunday.
+func TestDamienInBelgium(t *testing.T) {
+	for year, expected := range map[int]string{2026: "Easter6 7", 2027: "EasterWeekday7Monday 0, StDamienVeuster 3"} {
+		var calendar calendarFile
+		if err := ReadJSON(fmt.Sprintf("liturgy-%d.json.gz", year), &calendar); err != nil {
+			t.Fatal(err)
+		}
+		for _, profile := range calendar.Profiles {
+			for _, day := range profile.Days {
+				if profile.ID != "be" || day.Date != fmt.Sprintf("%d-05-10", year) {
+					continue
+				}
+				var got []string
+				for _, item := range day.Events {
+					got = append(got, fmt.Sprintf("%s %d", item.Key, item.Rank))
+				}
+				if strings.Join(got, ", ") != expected {
+					t.Errorf("%s: expected %s, got %s", day.Date, expected, strings.Join(got, ", "))
+				}
+			}
+		}
+	}
+}
+
 // Saint John Henry Newman has been in the General Roman Calendar since the decree of 9 November 2025.
 func TestNewmanInEveryCalendar(t *testing.T) {
 	for _, year := range []int{2026, 2027} {
@@ -328,11 +352,6 @@ func TestEventNamesCoverSharedCalendar(t *testing.T) {
 				}
 			}
 			for _, profile := range calendar.Profiles {
-				// Local observances in these countries may stay in English where no one has checked the language yet.
-				checked := language != "pt"
-				if !checked && (profile.Country == "US" || profile.Country == "CA" || profile.Country == "NL" && language != "nl") {
-					continue
-				}
 				for _, day := range profile.Days {
 					for _, event := range day.Events {
 						if names[language][event.Key] == "" {

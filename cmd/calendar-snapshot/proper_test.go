@@ -8,6 +8,7 @@ func TestRegionalCalendar(t *testing.T) {
 		"2027-05-23": {{Key: "Trinity", Grade: 7, Season: "ORDINARY_TIME"}},
 		"2027-05-28": {{Key: "StBoniface", Grade: 3, Season: "ORDINARY_TIME"}},
 		"2027-05-09": {{Key: "Easter7", Grade: 7, Season: "EASTER"}},
+		"2027-05-10": {{Key: "EasterWeekday7Monday", Season: "EASTER"}, {Key: "StJohnAvila", Grade: 2, Season: "EASTER"}},
 		"2027-05-14": {{Key: "StMatthiasAp", Grade: 4, Season: "EASTER"}},
 		"2027-07-11": {{Key: "OrdSunday15", Grade: 5, Season: "ORDINARY_TIME"}},
 		"2027-11-16": {{Key: "OrdWeekday33Tuesday", Season: "ORDINARY_TIME"}, {Key: "StGertrudeGreat", Grade: 2}},
@@ -16,13 +17,15 @@ func TestRegionalCalendar(t *testing.T) {
 		"2027-11-19": {{Key: "OrdWeekday33Friday", Season: "ORDINARY_TIME"}},
 	}
 	days := []properDay{{Key: "StMatthiasAp", Day: "02-24", Rank: 4}, {Key: "StBenedict", Day: "07-11", Rank: 4}, {Key: "StBoniface", Day: "05-28", Rank: 4},
-		{Key: "StGertrudeGreat", Day: "11-17", Rank: 2}, {Key: "StElizabethHungary", Day: "11-19", Rank: 3}}
+		{Key: "StGertrudeGreat", Day: "11-17", Rank: 2}, {Key: "StElizabethHungary", Day: "11-19", Rank: 3},
+		{Key: "StDamienVeuster", Day: "05-10", Rank: 3, Weekday: true}}
 	name := func(key string) string { return "Saint " + key }
 	if err := observeProper(byDate, days, 2027, name); err != nil {
 		t.Fatal(err)
 	}
 	expected := map[string][]string{
 		"2027-02-24": {"StMatthiasAp"},
+		"2027-05-10": {"EasterWeekday7Monday", "StDamienVeuster"},
 		"2027-05-14": {"EasterWeekday7Friday"},
 		"2027-05-28": {"StBoniface"},
 		"2027-07-11": {"OrdSunday15"},

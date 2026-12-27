@@ -36,7 +36,7 @@
   {
     "id": "be", "country": "BE", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "THURSDAY", "corpus_christi": "SUNDAY",
-    "proper": ["europe"],
+    "proper": ["europe", "belgium"],
     "review_url": "https://gcatholic.org/calendar/{year}/BE-en"
   },
   {

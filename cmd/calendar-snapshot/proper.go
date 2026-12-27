@@ -27,6 +27,8 @@ type properDay struct {
 	Rank int    `json:"rank"`
 	// Readings are given only when the regional lectionary has others than the general one.
 	Readings readings `json:"readings"`
+	// Weekday keeps the weekday beside a memorial that has no readings of its own here, so the day has some.
+	Weekday bool `json:"weekday"`
 }
 
 func properCalendars() (map[string][]properDay, error) {
@@ -78,9 +80,16 @@ func observeProper(byDate map[string][]apiEvent, days []properDay, year int, nam
 		if item.Name == "" {
 			return fmt.Errorf("%s has no English name", proper.Key)
 		}
-		if proper.Rank == optionalMemorial {
+		switch {
+		case proper.Rank == optionalMemorial:
 			byDate[date] = append(slices.Clone(events), item)
-		} else {
+		case proper.Weekday:
+			weekday := slices.IndexFunc(events, func(item apiEvent) bool { return item.Grade == 0 })
+			if weekday < 0 {
+				return fmt.Errorf("%s has no weekday beside it on %s", proper.Key, date)
+			}
+			byDate[date] = []apiEvent{events[weekday], item}
+		default:
 			byDate[date] = []apiEvent{item}
 		}
 	}
