@@ -106,7 +106,8 @@ func (names *nameBuilder) localize(calendars snapshot) (map[string]map[string]st
 				missing = append(missing, key)
 				continue
 			}
-			translated[key] = name
+			// The API writes a straight apostrophe, as in "l'Avent".
+			translated[key] = strings.ReplaceAll(name, "'", "’")
 		}
 		result[language] = translated
 		log.Printf("%s: %d names, %d in English: %s", language, len(translated), len(missing), strings.Join(missing, " "))
