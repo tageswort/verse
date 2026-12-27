@@ -195,26 +195,47 @@ func TestRegionalCalendars(t *testing.T) {
 }
 
 // Belgium keeps Saint Damien as a memorial with the readings of the weekday. In 2026 his day is a Sunday.
-func TestDamienInBelgium(t *testing.T) {
-	for year, expected := range map[int]string{2026: "Easter6 7", 2027: "EasterWeekday7Monday 0, StDamienVeuster 3"} {
+func TestBelgiumAndPhilippines(t *testing.T) {
+	expected := map[string]string{
+		"be 2026-02-06": "OrdWeekday4Friday 0, StAmand 3",
+		"be 2026-02-07": "StsPaulMiki 3",
+		"be 2027-02-06": "OrdWeekday4Saturday 0, StAmand 3",
+		"be 2027-02-07": "OrdSunday5 5",
+		"be 2026-05-10": "Easter6 7",
+		"be 2027-05-10": "EasterWeekday7Monday 0, StDamienVeuster 3",
+		"be 2026-11-03": "OrdWeekday31Tuesday 0, StHubert 3",
+		"be 2027-11-03": "OrdWeekday31Wednesday 0, StHubert 3",
+		"fr 2026-02-06": "StsPaulMiki 3",
+		"ph 2026-01-09": "JesusNazareno 5",
+		"ph 2027-01-09": "JesusNazareno 5",
+		"ph 2026-10-21": "StPedroCalungsod 4",
+		"ph 2027-10-21": "StPedroCalungsod 4",
+		"ph 2026-02-06": "StsPaulMiki 3",
+	}
+	for _, year := range []int{2026, 2027} {
 		var calendar calendarFile
 		if err := ReadJSON(fmt.Sprintf("liturgy-%d.json.gz", year), &calendar); err != nil {
 			t.Fatal(err)
 		}
 		for _, profile := range calendar.Profiles {
 			for _, day := range profile.Days {
-				if profile.ID != "be" || day.Date != fmt.Sprintf("%d-05-10", year) {
+				want, ok := expected[profile.ID+" "+day.Date]
+				if !ok {
 					continue
 				}
+				delete(expected, profile.ID+" "+day.Date)
 				var got []string
 				for _, item := range day.Events {
 					got = append(got, fmt.Sprintf("%s %d", item.Key, item.Rank))
 				}
-				if strings.Join(got, ", ") != expected {
-					t.Errorf("%s: expected %s, got %s", day.Date, expected, strings.Join(got, ", "))
+				if strings.Join(got, ", ") != want {
+					t.Errorf("%s on %s: expected %s, got %s", profile.ID, day.Date, want, strings.Join(got, ", "))
 				}
 			}
 		}
+	}
+	if len(expected) > 0 {
+		t.Errorf("not in the calendar: %v", expected)
 	}
 }
 

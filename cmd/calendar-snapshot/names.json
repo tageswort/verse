@@ -9,7 +9,11 @@
       "Verkondigers": "All Holy Preachers of the Faith in the Netherlands",
       "Willibrord": "Saint Willibrord, Bishop, Patron of the Dutch Church Province",
       "StBenedict": "Saint Benedict, Abbot, Patron of Europe",
-      "StNicholasFlue": "Saint Nicholas of Flüe, Hermit, Patron of Switzerland"
+      "StNicholasFlue": "Saint Nicholas of Flüe, Hermit, Patron of Switzerland",
+      "JesusNazareno": "Our Lord Jesus Christ, Señor Jesus Nazareno",
+      "StPedroCalungsod": "Saint Pedro Calungsod, Martyr",
+      "StAmand": "Saint Amand of Maastricht, Bishop",
+      "StHubert": "Saint Hubert of Liège, Bishop"
     },
     "corrections": {
       "JuniperoSerra": "Saint Junípero Serra, Priest",
@@ -219,7 +223,11 @@
       "Lent4": "4. Fastensonntag",
       "Lent5": "5. Fastensonntag",
       "StJohnNewman": "Hl. John Henry Newman, Priester und Kirchenlehrer",
-      "StNicholasFlue": "Hl. Niklaus von Flüe, Einsiedler, Landespatron der Schweiz"
+      "StNicholasFlue": "Hl. Niklaus von Flüe, Einsiedler, Landespatron der Schweiz",
+      "JesusNazareno": "Unser Herr Jesus Christus, Señor Jesus Nazareno",
+      "StPedroCalungsod": "Hl. Pedro Calungsod, Märtyrer",
+      "StAmand": "Hl. Amandus von Maastricht, Bischof",
+      "StHubert": "Hl. Hubert von Lüttich, Bischof"
     }
   },
   "es": {
@@ -388,7 +396,11 @@
       "OurLadyofGoodCounsel": "Nuestra Señora del Buen Consejo",
       "BlLouisZephirinMoreau": "Beato Louis-Zéphirin Moreau, obispo",
       "StJohnNewman": "San Juan Enrique Newman, presbítero y doctor de la Iglesia",
-      "StNicholasFlue": "San Nicolás de Flüe, eremita, patrono de Suiza"
+      "StNicholasFlue": "San Nicolás de Flüe, eremita, patrono de Suiza",
+      "JesusNazareno": "Nuestro Señor Jesucristo, Señor Jesús Nazareno",
+      "StPedroCalungsod": "San Pedro Calungsod, mártir",
+      "StAmand": "San Amando de Maastricht, obispo",
+      "StHubert": "San Huberto de Lieja, obispo"
     }
   },
   "pt": {
@@ -579,7 +591,11 @@
       "StRoseDuchesne": "Santa Filipina Rosa Duchesne, virgem",
       "ThanksgivingDay": "Dia de Ação de Graças (Estados Unidos)",
       "Verkondigers": "Todos os Santos Pregadores da Fé nos Países Baixos",
-      "Willibrord": "São Vilibrordo, bispo, padroeiro da província eclesiástica dos Países Baixos"
+      "Willibrord": "São Vilibrordo, bispo, padroeiro da província eclesiástica dos Países Baixos",
+      "JesusNazareno": "Nosso Senhor Jesus Cristo, Señor Jesus Nazareno",
+      "StPedroCalungsod": "São Pedro Calungsod, mártir",
+      "StAmand": "Santo Amando de Maastricht, bispo",
+      "StHubert": "Santo Huberto de Liège, bispo"
     }
   },
   "fr": {
@@ -679,7 +695,11 @@
       "StDamienVeuster": "Saint Damien de Veuster, prêtre",
       "StAndrewKimTaegon": "Saint André Kim Tae-gon, prêtre, saint Paul Chong Ha-sang et leurs compagnons, martyrs",
       "StJohnNewman": "Saint John Henry Newman, prêtre et docteur de l’Église",
-      "StNicholasFlue": "Saint Nicolas de Flüe, ermite, patron de la Suisse"
+      "StNicholasFlue": "Saint Nicolas de Flüe, ermite, patron de la Suisse",
+      "JesusNazareno": "Notre Seigneur Jésus Christ, Señor Jesus Nazareno",
+      "StPedroCalungsod": "Saint Pedro Calungsod, martyr",
+      "StAmand": "Saint Amand, évêque de Maastricht",
+      "StHubert": "Saint Hubert, évêque de Liège"
     },
     "weekdays": [
       "Lundi",
@@ -907,7 +927,11 @@
       "Verkondigers": "Santi annunciatori della fede nei Paesi Bassi",
       "Willibrord": "San Villibrordo, vescovo, patrono della provincia ecclesiastica dei Paesi Bassi",
       "StJohnNewman": "San Giovanni Enrico Newman, presbitero e dottore della Chiesa",
-      "StNicholasFlue": "San Nicolao della Flüe, eremita, patrono della Svizzera"
+      "StNicholasFlue": "San Nicolao della Flüe, eremita, patrono della Svizzera",
+      "JesusNazareno": "Nostro Signore Gesù Cristo, Señor Jesus Nazareno",
+      "StPedroCalungsod": "San Pedro Calungsod, martire",
+      "StAmand": "Sant’Amando di Maastricht, vescovo",
+      "StHubert": "Sant’Uberto di Liegi, vescovo"
     }
   },
   "nl": {
@@ -1057,7 +1081,11 @@
       "OurLadyofGoodCounsel": "Onze-Lieve-Vrouw van Goede Raad",
       "BlLouisZephirinMoreau": "Z. Louis-Zéphirin Moreau, bisschop",
       "StElizabethSeton": "H. Elisabeth Anne Seton, religieuze",
-      "StDamienVeuster": "H. Damiaan De Veuster, priester"
+      "StDamienVeuster": "H. Damiaan De Veuster, priester",
+      "JesusNazareno": "Onze Heer Jezus Christus, Señor Jesus Nazareno",
+      "StPedroCalungsod": "H. Pedro Calungsod, martelaar",
+      "StAmand": "H. Amandus van Maastricht, bisschop",
+      "StHubert": "H. Hubertus van Luik, bisschop"
     }
   },
   "id": {
@@ -1371,7 +1399,11 @@
       "StElizabethSeton": "St. Elisabet Anna Seton, Biarawati",
       "StDamienVeuster": "St. Damianus de Veuster, Imam",
       "StJohnNewman": "St. Yohanes Henry Newman, Imam dan Pujangga Gereja",
-      "StNicholasFlue": "Hari Raya St. Nikolaus dari Flüe, Pertapa, Pelindung Swiss"
+      "StNicholasFlue": "Hari Raya St. Nikolaus dari Flüe, Pertapa, Pelindung Swiss",
+      "JesusNazareno": "Pesta Tuhan Kita Yesus Kristus, Señor Jesus Nazareno",
+      "StPedroCalungsod": "Pesta St. Pedro Calungsod, Martir",
+      "StAmand": "St. Amandus dari Maastricht, Uskup",
+      "StHubert": "St. Hubertus dari Liège, Uskup"
     }
   },
   "fil": {
@@ -1721,7 +1753,11 @@
       "StIsidoreFarmer": "San Isidro Labrador",
       "GuadalupePatronMexico": "Mahal na Birhen ng Guadalupe",
       "StJohnNewman": "San Juan Enrique Newman, pari at pantas ng Simbahan",
-      "StNicholasFlue": "Dakilang Kapistahan ni San Nicolas ng Flüe, ermitanyo, patron ng Switzerland"
+      "StNicholasFlue": "Dakilang Kapistahan ni San Nicolas ng Flüe, ermitanyo, patron ng Switzerland",
+      "JesusNazareno": "Kapistahan ng Ating Panginoong Hesukristo, Señor Jesus Nazareno",
+      "StPedroCalungsod": "Kapistahan ni San Pedro Calungsod, martir",
+      "StAmand": "San Amando de Maastricht, obispo",
+      "StHubert": "San Huberto de Lieja, obispo"
     }
   }
 }
