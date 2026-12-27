@@ -148,6 +148,10 @@ func TestRegionalCalendars(t *testing.T) {
 			expected[id+" 2026-02-14"], expected[id+" 2026-07-11"] = "StsCyrilMethodius 3", "StBenedict 3"
 		}
 	}
+	expected["ca 2026-09-26"], expected["us 2026-12-12"], expected["ca 2026-07-26"] = "StsJeanBrebeuf 4", "OurLadyOfGuadalupe 4", "OrdSunday17 5"
+	for id := range expectedDates {
+		expected[id+" 2027-02-22"] = "ChairStPeter 4"
+	}
 	found := 0
 	for _, year := range []int{2026, 2027} {
 		var calendar calendarFile

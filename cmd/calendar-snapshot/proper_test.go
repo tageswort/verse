@@ -49,3 +49,23 @@ func TestRegionalCalendar(t *testing.T) {
 		t.Error("two feasts on one day should be reported")
 	}
 }
+
+func TestFeastsReplaceTheirDay(t *testing.T) {
+	assigned := readings{{label: "gospel", citation: "Matthew 16:13-19"}}
+	weekday, memorial := event{Key: "Weekday", Readings: assigned}, event{Key: "Memorial", Rank: 3, Readings: assigned}
+	chair, sunday := event{Key: "ChairStPeter", Rank: 4, Readings: assigned}, event{Key: "OrdSunday17", Rank: 5, Readings: assigned}
+	for _, item := range []struct {
+		events   []event
+		expected int
+		first    string
+	}{
+		{[]event{weekday, chair}, 1, "ChairStPeter"},
+		{[]event{chair, sunday}, 1, "OrdSunday17"},
+		{[]event{weekday, memorial}, 2, "Weekday"},
+		{[]event{weekday, {Key: "Willibrord", Rank: 6}}, 2, "Weekday"},
+	} {
+		if got := withoutReplaced(item.events); len(got) != item.expected || got[0].Key != item.first {
+			t.Errorf("expected %d events from %s, got %+v", item.expected, item.first, got)
+		}
+	}
+}

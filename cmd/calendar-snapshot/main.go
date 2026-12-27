@@ -362,6 +362,7 @@ func buildProfile(config profileConfig, source *apiCalendar, year int, client *c
 			}
 			entry.Events = append(entry.Events, event{Key: eventKey(item.Key, key), Name: name, Rank: item.Grade, Readings: assigned})
 		}
+		entry.Events = withoutReplaced(entry.Events)
 		result.Days = append(result.Days, entry)
 	}
 	return result, nil

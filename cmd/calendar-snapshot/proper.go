@@ -86,6 +86,17 @@ func observeProper(byDate map[string][]apiEvent, days []properDay, year int, nam
 	return nil
 }
 
+// withoutReplaced leaves out what the day's feast, Sunday, or solemnity replaces, since the source sometimes
+// lists the weekday or a lower feast beside it. A celebration without readings here, such as Saint Willibrord
+// in the Netherlands, leaves the others in place, so the day still has readings.
+func withoutReplaced(events []event) []event {
+	first := slices.MaxFunc(events, func(a, b event) int { return a.Rank - b.Rank })
+	if first.Rank < feast || len(first.Readings) == 0 {
+		return events
+	}
+	return slices.DeleteFunc(slices.Clone(events), func(item event) bool { return item.Rank < first.Rank })
+}
+
 var seasonSunday = regexp.MustCompile(`^(OrdSunday|Advent|Easter)(\d+)$`)
 
 // seasonWeekday names a weekday after the Sunday before it.

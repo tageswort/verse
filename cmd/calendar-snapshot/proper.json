@@ -25,5 +25,9 @@
   "germany": [
     { "key": "StBoniface", "day": "06-05", "rank": 4,
       "readings": { "first_reading": "Acts 26:19-23", "responsorial_psalm": "Psalm 117:1, 2", "gospel": "John 15:14-16a, 18-20|John 10:11-16" } }
+  ],
+  "canada": [
+    { "key": "StsCosmasDamian", "day": "09-25", "rank": 2 },
+    { "key": "StsJeanBrebeuf", "day": "09-26", "rank": 4 }
   ]
 }

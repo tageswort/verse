@@ -48,6 +48,7 @@
   {
     "id": "ca", "country": "CA", "default": true, "scope": "national_baseline",
     "nation": "CA", "locale": "en_CA",
+    "proper": ["canada"],
     "lectionaries": ["calendars/nations/CA/lectionary/en_CA.json"],
     "review_url": "https://gcatholic.org/calendar/{year}/CA-en"
   },
