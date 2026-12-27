@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -94,6 +95,10 @@ func (r readings) find(label string) (readings, bool) {
 	return nil, false
 }
 
+// misprints are citations of the corpus that no Bible can have, with what the book prints. The bishops of the
+// United States print this one in their calendar for 2027 (Monday of the 27th week, Year I).
+var misprints = map[string]string{"Jonah 1:1-2:1-2, 11": "Jonah 1:1-2:2, 11"}
+
 // overlay replaces the citations that a conference prints differently.
 func (r readings) overlay(changes readings) readings {
 	merged := append(readings(nil), r...)
@@ -105,7 +110,7 @@ func (r readings) overlay(changes readings) readings {
 			if change.group != nil {
 				merged[i].group = merged[i].group.overlay(change.group)
 			} else {
-				merged[i].citation = change.citation
+				merged[i].citation = cmp.Or(misprints[change.citation], change.citation)
 			}
 		}
 	}

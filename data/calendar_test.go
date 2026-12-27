@@ -2,18 +2,20 @@ package data
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 	"testing"
 	"time"
 )
 
 type calendarEvent struct {
-	Key      string                                           `json:"key"`
-	Name     string                                           `json:"name"`
-	Rank     int                                              `json:"rank"`
-	Readings map[string]any                                   `json:"readings"`
-	Sources  map[string]struct{ Name, Publisher, URL string } `json:"reading_sources"`
-	Weekday  bool                                             `json:"weekday_readings"`
+	Key       string                                           `json:"key"`
+	Name      string                                           `json:"name"`
+	Rank      int                                              `json:"rank"`
+	Readings  map[string]any                                   `json:"readings"`
+	Sources   map[string]struct{ Name, Publisher, URL string } `json:"reading_sources"`
+	Weekday   []string                                         `json:"weekday_readings"`
+	Suggested map[string]any                                   `json:"suggested_readings"`
 }
 
 type calendarFile struct {
@@ -187,8 +189,13 @@ func TestRegionalCalendars(t *testing.T) {
 					continue
 				}
 				found++
-				if first := day.Events[0]; fmt.Sprintf("%s %d", first.Key, first.Rank) != want {
-					t.Errorf("%s %s: expected %s, got %s %d", profile.ID, day.Date, want, first.Key, first.Rank)
+				main := slices.MaxFunc(day.Events, func(a, b calendarEvent) int { return a.Rank - b.Rank })
+				if main.Rank < 3 && strings.HasSuffix(want, " 0") {
+					// Beside optional memorials only, the day is the weekday.
+					main = day.Events[0]
+				}
+				if fmt.Sprintf("%s %d", main.Key, main.Rank) != want {
+					t.Errorf("%s %s: expected %s, got %s %d", profile.ID, day.Date, want, main.Key, main.Rank)
 				}
 			}
 		}
@@ -209,7 +216,7 @@ func TestBelgiumAndPhilippines(t *testing.T) {
 		"be 2027-05-10": "EasterWeekday7Monday 0, StDamienVeuster 3",
 		"be 2026-11-03": "OrdWeekday31Tuesday 0, StHubert 3",
 		"be 2027-11-03": "OrdWeekday31Wednesday 0, StHubert 3",
-		"fr 2026-02-06": "StsPaulMiki 3",
+		"fr 2026-02-06": "OrdWeekday4Friday 0, StsPaulMiki 3",
 		"ph 2026-01-09": "JesusNazareno 5",
 		"ph 2027-01-09": "JesusNazareno 5",
 		"ph 2026-09-28": "StsLawrenceRuiz 4",
@@ -217,7 +224,7 @@ func TestBelgiumAndPhilippines(t *testing.T) {
 		"nz 2026-09-28": "OrdWeekday26Monday 0, StWenceslaus 2, StsLawrenceRuiz 2",
 		"ph 2026-10-21": "StPedroCalungsod 4",
 		"ph 2027-10-21": "StPedroCalungsod 4",
-		"ph 2026-02-06": "StsPaulMiki 3",
+		"ph 2026-02-06": "OrdWeekday4Friday 0, StsPaulMiki 3",
 	}
 	for _, year := range []int{2026, 2027} {
 		var calendar calendarFile
@@ -246,27 +253,82 @@ func TestBelgiumAndPhilippines(t *testing.T) {
 	}
 }
 
-// A memorial that takes the readings of the weekday names no others, and the weekday beside it has them.
-func TestWeekdayReadingsOfMemorials(t *testing.T) {
-	expected := map[string]string{
-		"be 2026-02-06": "Sirach 47:2-11 | Mark 6:14-29", "be 2026-02-07": "1 Kings 3:4-13 | Mark 6:30-34", "be 2026-11-03": "Philippians 2:5-11 | Luke 14:15-24",
-		"be 2027-02-06": "Hebrews 13:15-17, 20-21 | Mark 6:30-34", "be 2027-05-10": "Acts 19:1-8 | John 16:29-33", "be 2027-11-03": "Romans 13:8-10 | Luke 14:25-33",
-	}
+// Days that the bishops of the country publish: AELF for be, ca, ch-fr, and fr, and the USCCB's calendar for 2027.
+// Saint Barnabas in 2026 follows the USCCB, because AELF gives his own first reading only in 2027.
+var memorialReadings = map[string]string{
+	"be 2026-02-07":    "StsPaulMiki: 1 Kings 3:4-13 | Mark 6:30-34",
+	"be 2026-11-03":    "StHubert: Philippians 2:5-11 | Luke 14:15-24",
+	"be 2027-05-10":    "StDamienVeuster: Acts 19:1-8 | John 16:29-33",
+	"fr 2026-01-02":    "StsBasilGreg: 1 John 2:22-28 | John 1:19-28",
+	"fr 2026-02-06":    "StsPaulMiki: Sirach 47:2-11 | Mark 6:14-29",
+	"us 2026-06-11":    "StBarnabasAp: Acts 11:21b-26; 13:1-3 | Matthew 5:20-26",
+	"us 2027-01-04":    "StElizabethSeton: 1 John 3:22-4:6 | Matthew 4:12-17, 23-25",
+	"us 2027-01-21":    "StAgnes: Hebrews 7:25-8:6 | Mark 3:7-12",
+	"us 2027-01-26":    "StsTimothyTitus: 2 Timothy 1:1-8|Titus 1:1-5 | Mark 3:31-35",
+	"ch-fr 2027-05-17": "MaryMotherChurch: Genesis 3: 9-15, 20|Acts 1: 12-14 | John 19: 25-34",
+	"us 2027-06-11":    "StBarnabasAp: Acts 11:21b-26; 13:1-3 | Matthew 5:27-32",
+	"us 2027-07-14":    "KateriTekakwitha: Exodus 3:1-6, 9-12 | Matthew 11:25-27",
+	"us 2027-07-26":    "StsJoachimAnne: Exodus 32:15-24, 30-34 | Matthew 13:31-35",
+	"us 2027-07-29":    "StMartha: Exodus 40:16-21, 34-38 | John 11:19-27|Luke 10:38-42",
+	"fr 2026-08-29":    "BeheadingJohnBaptist: 1 Corinthians 1:26-31 | Mark 6:17-29",
+	"us 2027-09-15":    "OurLadyOfSorrows: 1 Timothy 3:14-16 | John 19:25-27|Luke 2:33-35",
+	"us 2027-10-02":    "GuardianAngels: Baruch 4:5-12, 27-29 | Matthew 18:1-5, 10",
+	"us 2027-10-04":    "StFrancisAssisi: Jonah 1:1-2:2, 11 | Luke 10:25-37",
+	"us 2027-10-07":    "OurLadyOfTheRosary: Malachi 3:13-20b | Luke 11:5-13",
+	"ca 2027-10-16":    "StMargueritedYouville: Romans 4:13, 16-18 | Luke 12:8-12",
+	"us 2027-11-22":    "StCecilia: Daniel 1:1-6, 8-20 | Luke 21:1-4",
+}
+
+func TestReadingsOfMemorials(t *testing.T) {
+	compared := 0
 	eachEvent(t, func(where string, item calendarEvent, day []calendarEvent) {
-		if !item.Weekday {
+		if want, ok := memorialReadings[where]; ok && item.Rank == 3 {
+			compared++
+			if got := fmt.Sprintf("%s: %v | %v", item.Key, item.Readings["first_reading"], item.Readings["gospel"]); got != want {
+				t.Errorf("%s: expected %s, got %s", where, want, got)
+			}
+		}
+		switch item.Key {
+		case "IndependenceDay", "LabourDay", "PrayerUnborn", "ThanksgivingDay", "MaryMotherChurch":
 			return
 		}
-		if len(day) != 2 || day[0].Rank != 0 || len(item.Readings) > 0 {
-			t.Fatalf("%s: %s needs one weekday beside it and no readings of its own", where, item.Key)
+		if item.Rank != 3 {
+			if item.Weekday != nil || item.Suggested != nil {
+				t.Errorf("%s: %s is no obligatory memorial", where, item.Key)
+			}
+			return
 		}
-		if got := fmt.Sprintf("%v | %v", day[0].Readings["first_reading"], day[0].Readings["gospel"]); got != expected[where] {
-			t.Errorf("%s: expected %s, got %s", where, expected[where], got)
+		if day[0].Rank != 0 || len(item.Weekday) < 2 {
+			t.Errorf("%s: %s has no weekday beside it", where, item.Key)
+			return
 		}
-		delete(expected, where)
+		for _, label := range []string{"first_reading", "responsorial_psalm", "gospel"} {
+			if item.Readings[label] == nil {
+				t.Errorf("%s: %s has no %s", where, item.Key, label)
+			}
+		}
+		for _, label := range item.Weekday {
+			if item.Readings[label] != day[0].Readings[label] {
+				t.Errorf("%s: the %s of %s isn't the one of the weekday", where, label, item.Key)
+			}
+		}
 	})
-	if len(expected) > 0 {
-		t.Errorf("no memorial with the readings of the weekday: %v", expected)
+	if compared != len(memorialReadings) {
+		t.Errorf("compared %d of %d days", compared, len(memorialReadings))
 	}
+}
+
+// When two obligatory memorials meet, both become optional, so the weekday belongs to the choice.
+func TestWeekdayOnDaysWithOnlyOptionalMemorials(t *testing.T) {
+	eachEvent(t, func(where string, item calendarEvent, day []calendarEvent) {
+		if highest(day) < 3 && !slices.ContainsFunc(day, func(other calendarEvent) bool { return other.Rank == 0 && len(other.Readings) > 0 }) {
+			t.Errorf("%s: %s has no weekday beside it", where, item.Key)
+		}
+	})
+}
+
+func highest(day []calendarEvent) int {
+	return slices.MaxFunc(day, func(a, b calendarEvent) int { return a.Rank - b.Rank }).Rank
 }
 
 // The three published sets for Saint Pedro Calungsod stay together, each with its source.

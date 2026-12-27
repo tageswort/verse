@@ -29,8 +29,6 @@ type properDay struct {
 	Readings readings `json:"readings"`
 	// Sources names where each set comes from when the readings are several complete sets.
 	Sources map[string]readingSource `json:"sources"`
-	// Weekday is for a memorial with the readings of the weekday, which stays beside it with them.
-	Weekday bool `json:"weekday"`
 }
 
 // readingSource says who uses a set of readings, if that is known, and where it is published.
@@ -86,20 +84,13 @@ func observeProper(byDate map[string][]apiEvent, days []properDay, year int, nam
 			continue
 		}
 		item := apiEvent{Key: proper.Key, Name: name(proper.Key), Grade: proper.Rank, Date: date, Season: events[0].Season,
-			regional: proper.Readings, sources: proper.Sources, weekdayReadings: proper.Weekday}
+			regional: proper.Readings, sources: proper.Sources}
 		if item.Name == "" {
 			return fmt.Errorf("%s has no English name", proper.Key)
 		}
-		switch {
-		case proper.Rank == optionalMemorial:
+		if proper.Rank == optionalMemorial {
 			byDate[date] = append(slices.Clone(events), item)
-		case proper.Weekday:
-			weekday := slices.IndexFunc(events, func(item apiEvent) bool { return item.Grade == 0 })
-			if weekday < 0 {
-				return fmt.Errorf("%s has no weekday beside it on %s", proper.Key, date)
-			}
-			byDate[date] = []apiEvent{events[weekday], item}
-		default:
+		} else {
 			byDate[date] = []apiEvent{item}
 		}
 	}
@@ -147,7 +138,7 @@ func seasonWeekday(byDate map[string][]apiEvent, date, season string) (apiEvent,
 			if key == "Ord" {
 				name = "Ordinary Time"
 			}
-			return apiEvent{Key: key + "Weekday" + match[2] + day.Weekday().String(), Date: date, Season: season,
+			return apiEvent{Key: key + "Weekday" + match[2] + day.Weekday().String(), Date: date, Season: season, weekday: true,
 				Name: fmt.Sprintf("%s of the %s Week of %s", day.Weekday(), englishOrdinal(match[2]), name)}, nil
 		}
 	}

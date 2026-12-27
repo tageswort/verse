@@ -18,14 +18,14 @@ func TestRegionalCalendar(t *testing.T) {
 	}
 	days := []properDay{{Key: "StMatthiasAp", Day: "02-24", Rank: 4}, {Key: "StBenedict", Day: "07-11", Rank: 4}, {Key: "StBoniface", Day: "05-28", Rank: 4},
 		{Key: "StGertrudeGreat", Day: "11-17", Rank: 2}, {Key: "StElizabethHungary", Day: "11-19", Rank: 3},
-		{Key: "StDamienVeuster", Day: "05-10", Rank: 3, Weekday: true}}
+		{Key: "StDamienVeuster", Day: "05-10", Rank: 3}}
 	name := func(key string) string { return "Saint " + key }
 	if err := observeProper(byDate, days, 2027, name); err != nil {
 		t.Fatal(err)
 	}
 	expected := map[string][]string{
 		"2027-02-24": {"StMatthiasAp"},
-		"2027-05-10": {"EasterWeekday7Monday", "StDamienVeuster"},
+		"2027-05-10": {"StDamienVeuster"},
 		"2027-05-14": {"EasterWeekday7Friday"},
 		"2027-05-28": {"StBoniface"},
 		"2027-07-11": {"OrdSunday15"},

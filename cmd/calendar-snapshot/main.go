@@ -85,8 +85,10 @@ type event struct {
 	Readings readings `json:"readings,omitempty"`
 	// ReadingSources belongs to readings that are several complete sets, by the label of the set.
 	ReadingSources map[string]readingSource `json:"reading_sources,omitempty"`
-	// WeekdayReadings marks a memorial that uses the readings of the weekday listed beside it.
-	WeekdayReadings bool `json:"weekday_readings,omitempty"`
+	// WeekdayReadings lists the readings of a memorial that come from the weekday beside it.
+	WeekdayReadings []string `json:"weekday_readings,omitempty"`
+	// SuggestedReadings are those the Lectionary suggests for the saint. They can replace the ones of the weekday.
+	SuggestedReadings readings `json:"suggested_readings,omitempty"`
 }
 
 type apiEvent struct {
@@ -102,8 +104,8 @@ type apiEvent struct {
 	// regional holds the readings of a regional lectionary when they differ from the general ones.
 	regional readings
 	sources  map[string]readingSource
-	// weekdayReadings leaves the readings to the weekday, also when the general calendar suggests others.
-	weekdayReadings bool
+	// weekday marks a weekday that the builder added and named in English.
+	weekday bool
 }
 
 type apiCalendar struct {
@@ -321,6 +323,9 @@ func buildProfile(config profileConfig, source *apiCalendar, year int, client *c
 			return result, err
 		}
 	}
+	if err := addWeekdays(byDate); err != nil {
+		return result, fmt.Errorf("%s: %w", config.ID, err)
+	}
 
 	advent, err := eventDate(source.Events, "Advent1")
 	if err != nil {
@@ -362,18 +367,17 @@ func buildProfile(config profileConfig, source *apiCalendar, year int, client *c
 						return result, fmt.Errorf("%s on %s: %w", item.Key, key, err)
 					}
 				}
-			} else if !config.english() {
+			} else if !config.english() && !item.weekday {
 				if name = names.englishName(item.Key); name == "" {
 					return result, fmt.Errorf("add an English name for %s (%s) to names.json", item.Key, item.Name)
 				}
 			}
-			if item.weekdayReadings {
-				assigned = nil
-			}
 			entry.Events = append(entry.Events, event{Key: eventKey(item.Key, key), Name: name, Rank: item.Grade, Readings: assigned,
-				ReadingSources: item.sources, WeekdayReadings: item.weekdayReadings})
+				ReadingSources: item.sources})
 		}
-		entry.Events = withoutReplaced(entry.Events)
+		if entry.Events, err = withWeekdayReadings(withoutReplaced(entry.Events)); err != nil {
+			return result, fmt.Errorf("%s on %s: %w", config.ID, key, err)
+		}
 		result.Days = append(result.Days, entry)
 	}
 	return result, nil
