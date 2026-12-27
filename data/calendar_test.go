@@ -2,6 +2,7 @@ package data
 
 import (
 	"fmt"
+	"strings"
 	"testing"
 	"time"
 )
@@ -275,9 +276,16 @@ func TestEventNamesCoverSharedCalendar(t *testing.T) {
 			t.Fatal(err)
 		}
 		for _, language := range []string{"de", "es", "fil", "fr", "id", "it", "nl", "pt"} {
+			for key, name := range names[language] {
+				// The source hides a soft hyphen in some names, where a search doesn't find them.
+				if strings.ContainsAny(name, "\u00ad'") || strings.Contains(name, " del 8 ") {
+					t.Errorf("%d %s %s: %q", year, language, key, name)
+				}
+			}
 			for _, profile := range calendar.Profiles {
-				// Local observances in these countries may stay in English.
-				if profile.Country == "US" || profile.Country == "CA" || profile.Country == "NL" && language != "nl" {
+				// Local observances in these countries may stay in English where no one has checked the language yet.
+				checked := language != "nl" && language != "pt"
+				if !checked && (profile.Country == "US" || profile.Country == "CA" || profile.Country == "NL" && language != "nl") {
 					continue
 				}
 				for _, day := range profile.Days {

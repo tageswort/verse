@@ -24,7 +24,7 @@ type languageNames struct {
 	Patterns map[string]string `json:"patterns"`
 	// Ordinals count weeks and days from the first, for languages that do not write "2nd" with a number alone.
 	Ordinals []string `json:"ordinals"`
-	// Rules correct recurring wording in the corpus. Names replace single entries.
+	// Rules correct recurring wording in the API and the corpus. Names replace single entries.
 	Rules [][2]string       `json:"rules"`
 	Names map[string]string `json:"names"`
 	// Corrections replace English names that are out of date in the source, in every calendar.
@@ -116,6 +116,20 @@ func (names *nameBuilder) localize(calendars snapshot) (map[string]map[string]st
 }
 
 func (names *nameBuilder) sourceNames(language string, config languageNames) (map[string]string, error) {
+	rules := make([]*regexp.Regexp, len(config.Rules))
+	for i, rule := range config.Rules {
+		pattern, err := regexp.Compile(rule[0])
+		if err != nil {
+			return nil, fmt.Errorf("names.json: %w", err)
+		}
+		rules[i] = pattern
+	}
+	correct := func(name string) string {
+		for i, rule := range rules {
+			name = rule.ReplaceAllString(name, config.Rules[i][1])
+		}
+		return name
+	}
 	known := make(map[string]string)
 	for _, source := range config.API {
 		address := generalURL(names.client.base, source, "SUNDAY_JAN2_JAN8", "SUNDAY", "SUNDAY", names.client.year)
@@ -128,17 +142,9 @@ func (names *nameBuilder) sourceNames(language string, config languageNames) (ma
 		}
 		for _, item := range calendar.Events {
 			if known[item.Key] == "" {
-				known[item.Key] = item.Name
+				known[item.Key] = correct(item.Name)
 			}
 		}
-	}
-	rules := make([]*regexp.Regexp, len(config.Rules))
-	for i, rule := range config.Rules {
-		pattern, err := regexp.Compile(rule[0])
-		if err != nil {
-			return nil, fmt.Errorf("names.json: %w", err)
-		}
-		rules[i] = pattern
 	}
 	for _, pattern := range []string{"missals/*/i18n/" + language + ".json", "decrees/i18n/" + language + ".json"} {
 		paths, err := filepath.Glob(filepath.Join(names.corpus.root, filepath.FromSlash(pattern)))
@@ -161,10 +167,7 @@ func (names *nameBuilder) sourceNames(language string, config languageNames) (ma
 				if known[key] != "" || name == "" {
 					continue
 				}
-				for i, rule := range rules {
-					name = rule.ReplaceAllString(name, config.Rules[i][1])
-				}
-				known[key] = name
+				known[key] = correct(name)
 			}
 		}
 	}
