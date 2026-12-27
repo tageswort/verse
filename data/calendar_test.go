@@ -25,25 +25,31 @@ type calendarFile struct {
 
 // expectedDates gives the rule of each bishops' conference for the solemnities that can move to a Sunday.
 var expectedDates = map[string]struct{ epiphanyOn6January, ascensionOnThursday, corpusChristiOnThursday bool }{
-	"at":                    {true, true, true},
-	"au":                    {false, false, false},
-	"be":                    {false, true, false},
-	"br":                    {false, false, true},
-	"ca":                    {false, false, false},
-	"de":                    {true, true, true},
-	"es":                    {true, false, false},
-	"fr":                    {false, true, false},
-	"gb-england-wales":      {true, true, false},
-	"id":                    {false, true, false},
-	"ie":                    {true, false, false},
-	"it":                    {true, false, false},
-	"mx":                    {false, false, true},
-	"nl":                    {false, true, false},
-	"nz":                    {false, false, false},
-	"ph":                    {false, false, false},
-	"pt":                    {false, false, true},
-	"us":                    {false, false, false},
-	"us-ascension-thursday": {false, true, false},
+	"at":                          {true, true, true},
+	"au":                          {false, false, false},
+	"be":                          {false, true, false},
+	"br":                          {false, false, true},
+	"ca":                          {false, false, false},
+	"ch":                          {false, true, true},
+	"ch-corpus-christi-sunday":    {false, true, false},
+	"ch-epiphany-january":         {true, true, true},
+	"ch-fr":                       {false, true, true},
+	"ch-fr-corpus-christi-sunday": {false, true, false},
+	"ch-it":                       {true, true, true},
+	"de":                          {true, true, true},
+	"es":                          {true, false, false},
+	"fr":                          {false, true, false},
+	"gb-england-wales":            {true, true, false},
+	"id":                          {false, true, false},
+	"ie":                          {true, false, false},
+	"it":                          {true, false, false},
+	"mx":                          {false, false, true},
+	"nl":                          {false, true, false},
+	"nz":                          {false, false, false},
+	"ph":                          {false, false, false},
+	"pt":                          {false, false, true},
+	"us":                          {false, false, false},
+	"us-ascension-thursday":       {false, true, false},
 }
 
 // Sundays whose highest celebration has no citations in the source. The Liturgy Helper
@@ -138,7 +144,8 @@ func TestRegionalCalendars(t *testing.T) {
 		"de 2027-07-11": "OrdSunday15 5", "de 2026-08-09": "OrdSunday19 5", "at 2027-08-09": "StEdithStein 4",
 		"de 2026-11-19": "StElizabethHungary 3", "at 2026-11-17": "OrdWeekday33Tuesday 0", "nz 2026-11-17": "StElizabethHungary 3",
 	}
-	countries := map[string]bool{"at": true, "be": true, "de": true, "es": true, "fr": true, "gb-england-wales": true, "ie": true, "it": true, "nl": true, "pt": true}
+	countries := map[string]bool{"at": true, "be": true, "ch": true, "ch-corpus-christi-sunday": true, "ch-epiphany-january": true, "ch-fr": true,
+		"ch-fr-corpus-christi-sunday": true, "ch-it": true, "de": true, "es": true, "fr": true, "gb-england-wales": true, "ie": true, "it": true, "nl": true, "pt": true}
 	for id := range expectedDates {
 		expected[id+" 2026-07-22"], expected[id+" 2027-07-22"] = "StMaryMagdalene 4", "StMaryMagdalene 4"
 		if countries[id] {
@@ -149,6 +156,16 @@ func TestRegionalCalendars(t *testing.T) {
 			expected[id+" 2026-02-14"], expected[id+" 2026-07-11"] = "StsCyrilMethodius 3", "StBenedict 3"
 		}
 	}
+	for id := range expectedDates {
+		if strings.HasPrefix(id, "ch") {
+			expected[id+" 2026-09-25"], expected[id+" 2027-09-25"] = "StNicholasFlue 6", "StNicholasFlue 6"
+		}
+	}
+	// German-speaking Switzerland follows the regional calendar, the other two regions the general one.
+	expected["ch 2027-02-24"], expected["ch-fr 2027-02-24"], expected["ch-it 2027-05-14"] = "StMatthiasAp 4", "LentWeekday2Wednesday 0", "StMatthiasAp 4"
+	expected["ch 2026-07-02"], expected["ch-fr 2027-05-31"], expected["ch-it 2027-05-31"] = "Visitation 4", "Visitation 4", "Visitation 4"
+	expected["ch 2026-09-30"], expected["ch-it 2026-09-30"], expected["ch 2027-06-05"] = "OrdWeekday26Wednesday 0", "StJerome 3", "ImmaculateHeart 2"
+	expected["gb-england-wales 2026-10-09"], expected["gb-england-wales 2027-10-09"] = "StJohnNewman 4", "StJohnNewman 4"
 	expected["ca 2026-09-26"], expected["us 2026-12-12"], expected["ca 2026-07-26"] = "StsJeanBrebeuf 4", "OurLadyOfGuadalupe 4", "OrdSunday17 5"
 	for id := range expectedDates {
 		expected[id+" 2027-02-22"] = "ChairStPeter 4"
@@ -174,6 +191,34 @@ func TestRegionalCalendars(t *testing.T) {
 	}
 	if found != len(expected) {
 		t.Errorf("found %d of %d days", found, len(expected))
+	}
+}
+
+// Saint John Henry Newman has been in the General Roman Calendar since the decree of 9 November 2025.
+func TestNewmanInEveryCalendar(t *testing.T) {
+	for _, year := range []int{2026, 2027} {
+		var calendar calendarFile
+		if err := ReadJSON(fmt.Sprintf("liturgy-%d.json.gz", year), &calendar); err != nil {
+			t.Fatal(err)
+		}
+		for _, profile := range calendar.Profiles {
+			rank, gospel := 2, any(nil)
+			if profile.ID == "gb-england-wales" {
+				rank = 4
+			}
+			found := 0
+			for _, day := range profile.Days {
+				for _, event := range day.Events {
+					if event.Key == "StJohnNewman" && day.Date == fmt.Sprintf("%d-10-09", year) && event.Rank == rank {
+						found++
+						gospel = event.Readings["gospel"]
+					}
+				}
+			}
+			if found != 1 || gospel != "Matthew 13:47-52" {
+				t.Errorf("%s %d: found him %d times, with the gospel %v", profile.ID, year, found, gospel)
+			}
+		}
 	}
 }
 

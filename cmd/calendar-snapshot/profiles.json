@@ -71,7 +71,7 @@
   {
     "id": "gb-england-wales", "country": "GB", "default": true, "scope": "regional_baseline",
     "epiphany": "JAN6", "ascension": "THURSDAY", "corpus_christi": "SUNDAY",
-    "proper": ["europe"],
+    "proper": ["europe", "england-wales"],
     "local": { "2026-06-28": "StsPeterPaulAp", "2026-08-16": "Assumption", "2027-10-31": "AllSaints" },
     "review_url": {
       "2026": "https://liturgyoffice.org.uk/Calendar/2026/Calendar-2026.pdf",
@@ -120,5 +120,41 @@
     "proper": ["europe"],
     "local": { "2027-02-07": "FiveWoundsLord" },
     "review_url": "https://gcatholic.org/calendar/{year}/PT-pt"
+  },
+  {
+    "id": "ch", "country": "CH", "default": true, "scope": "regional_baseline",
+    "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "THURSDAY", "corpus_christi": "THURSDAY",
+    "proper": ["europe", "german-regional", "switzerland-german"],
+    "review_url": "https://www.liturgie.ch/praxis/direktorium/aktuelle-ausgabe"
+  },
+  {
+    "id": "ch-corpus-christi-sunday", "country": "CH", "default": false, "scope": "regional_baseline",
+    "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "THURSDAY", "corpus_christi": "SUNDAY",
+    "proper": ["europe", "german-regional", "switzerland-german"],
+    "review_url": "https://www.liturgie.ch/praxis/direktorium/aktuelle-ausgabe"
+  },
+  {
+    "id": "ch-epiphany-january", "country": "CH", "default": false, "scope": "regional_baseline",
+    "epiphany": "JAN6", "ascension": "THURSDAY", "corpus_christi": "THURSDAY",
+    "proper": ["europe", "german-regional", "switzerland-german"],
+    "review_url": "https://www.liturgie.ch/praxis/direktorium/aktuelle-ausgabe"
+  },
+  {
+    "id": "ch-fr", "country": "CH", "default": false, "scope": "regional_baseline",
+    "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "THURSDAY", "corpus_christi": "THURSDAY",
+    "proper": ["europe", "switzerland-french"],
+    "review_url": "https://gcatholic.org/calendar/{year}/CH-fr"
+  },
+  {
+    "id": "ch-fr-corpus-christi-sunday", "country": "CH", "default": false, "scope": "regional_baseline",
+    "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "THURSDAY", "corpus_christi": "SUNDAY",
+    "proper": ["europe", "switzerland-french"],
+    "review_url": "https://gcatholic.org/calendar/{year}/CH-fr"
+  },
+  {
+    "id": "ch-it", "country": "CH", "default": false, "scope": "regional_baseline",
+    "epiphany": "JAN6", "ascension": "THURSDAY", "corpus_christi": "THURSDAY",
+    "proper": ["europe", "switzerland-italian"],
+    "review_url": "https://liturgiapastorale.ch/calendario-liturgico/"
   }
 ]

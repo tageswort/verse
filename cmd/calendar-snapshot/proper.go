@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"regexp"
 	"slices"
+	"strings"
 	"time"
 )
 
@@ -97,26 +98,39 @@ func withoutReplaced(events []event) []event {
 	return slices.DeleteFunc(slices.Clone(events), func(item event) bool { return item.Rank < first.Rank })
 }
 
-var seasonSunday = regexp.MustCompile(`^(OrdSunday|Advent|Easter)(\d+)$`)
+var (
+	seasonSunday    = regexp.MustCompile(`^(OrdSunday|Advent|Easter)(\d+)$`)
+	numberedWeekday = regexp.MustCompile(`^(Ord|Advent|Easter)Weekday(\d+)[A-Z]`)
+)
 
-// seasonWeekday names a weekday after the Sunday before it.
+// seasonWeekday names a weekday after the Sunday before it, or after another weekday of the same week
+// when a solemnity such as Corpus Christi has taken that Sunday.
 func seasonWeekday(byDate map[string][]apiEvent, date, season string) (apiEvent, error) {
 	day, err := time.Parse(time.DateOnly, date)
 	if err != nil {
 		return apiEvent{}, err
 	}
-	sunday := day.AddDate(0, 0, -int(day.Weekday())).Format(time.DateOnly)
-	for _, item := range byDate[sunday] {
-		match := seasonSunday.FindStringSubmatch(item.Key)
-		if match == nil || day.Weekday() == time.Sunday {
-			continue
-		}
-		key, name := match[1], match[1]
-		if key == "OrdSunday" {
-			key, name = "Ord", "Ordinary Time"
-		}
-		return apiEvent{Key: key + "Weekday" + match[2] + day.Weekday().String(), Date: date, Season: season,
-			Name: fmt.Sprintf("%s of the %s Week of %s", day.Weekday(), englishOrdinal(match[2]), name)}, nil
+	if day.Weekday() == time.Sunday {
+		return apiEvent{}, fmt.Errorf("%s is a Sunday", date)
 	}
-	return apiEvent{}, fmt.Errorf("%s isn't a weekday after a numbered Sunday", date)
+	sunday := day.AddDate(0, 0, -int(day.Weekday()))
+	for offset := range 7 {
+		for _, item := range byDate[sunday.AddDate(0, 0, offset).Format(time.DateOnly)] {
+			match := numberedWeekday.FindStringSubmatch(item.Key)
+			if offset == 0 {
+				match = seasonSunday.FindStringSubmatch(item.Key)
+			}
+			if match == nil {
+				continue
+			}
+			key := strings.TrimSuffix(match[1], "Sunday")
+			name := key
+			if key == "Ord" {
+				name = "Ordinary Time"
+			}
+			return apiEvent{Key: key + "Weekday" + match[2] + day.Weekday().String(), Date: date, Season: season,
+				Name: fmt.Sprintf("%s of the %s Week of %s", day.Weekday(), englishOrdinal(match[2]), name)}, nil
+		}
+	}
+	return apiEvent{}, fmt.Errorf("%s isn't in a numbered week", date)
 }

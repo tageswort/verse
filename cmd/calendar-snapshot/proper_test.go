@@ -50,6 +50,24 @@ func TestRegionalCalendar(t *testing.T) {
 	}
 }
 
+// Where Corpus Christi takes the Sunday, the other days of the week still say which week it is.
+func TestWeekdayAfterASolemnityOnSunday(t *testing.T) {
+	byDate := map[string][]apiEvent{
+		"2027-05-30": {{Key: "CorpusChristi", Grade: 7}},
+		"2027-05-31": {{Key: "Visitation", Grade: 4}},
+		"2027-06-01": {{Key: "StJustin", Grade: 3}},
+		"2027-06-02": {{Key: "OrdWeekday9Wednesday"}},
+	}
+	weekday, err := seasonWeekday(byDate, "2027-05-31", "ORDINARY_TIME")
+	if err != nil || weekday.Key != "OrdWeekday9Monday" || weekday.Name != "Monday of the 9th Week of Ordinary Time" {
+		t.Errorf("got %+v, %v", weekday, err)
+	}
+	delete(byDate, "2027-06-02")
+	if _, err := seasonWeekday(byDate, "2027-05-31", "ORDINARY_TIME"); err == nil {
+		t.Error("a week without a number should be reported")
+	}
+}
+
 func TestFeastsReplaceTheirDay(t *testing.T) {
 	assigned := readings{{label: "gospel", citation: "Matthew 16:13-19"}}
 	weekday, memorial := event{Key: "Weekday", Readings: assigned}, event{Key: "Memorial", Rank: 3, Readings: assigned}

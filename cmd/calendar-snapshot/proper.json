@@ -1,6 +1,8 @@
 {
   "general": [
-    { "key": "StMaryMagdalene", "day": "07-22", "rank": 4 }
+    { "key": "StMaryMagdalene", "day": "07-22", "rank": 4 },
+    { "key": "StJohnNewman", "day": "10-09", "rank": 2,
+      "readings": { "first_reading": "Sirach 39:6-11", "responsorial_psalm": "Psalm 40:2 and 4ab, 7-8a, 8b-9, 10", "gospel_acclamation": "Matthew 23:9b, 10b", "gospel": "Matthew 13:47-52" } }
   ],
   "europe": [
     { "key": "StsCyrilMethodius", "day": "02-14", "rank": 4 },
@@ -25,6 +27,24 @@
   "germany": [
     { "key": "StBoniface", "day": "06-05", "rank": 4,
       "readings": { "first_reading": "Acts 26:19-23", "responsorial_psalm": "Psalm 117:1, 2", "gospel": "John 15:14-16a, 18-20|John 10:11-16" } }
+  ],
+  "england-wales": [
+    { "key": "StJohnNewman", "day": "10-09", "rank": 4,
+      "readings": { "first_reading": "1 Corinthians 2:10-16", "responsorial_psalm": "Psalm 145:8-14", "gospel_acclamation": "Hebrews 4:12", "gospel": "Matthew 13:47-52" } }
+  ],
+  "switzerland-german": [
+    { "key": "StNicholasFlue", "day": "09-25", "rank": 6,
+      "readings": { "first_reading": "Leviticus 19:1-2, 17-19a", "responsorial_psalm": "Psalm 90:12-13, 14-15, 16-17", "second_reading": "Romans 14:17-19", "gospel": "Matthew 19:27-29" } },
+    { "key": "StJerome", "day": "09-30", "rank": 2 }
+  ],
+  "switzerland-french": [
+    { "key": "StPeterCanisius", "day": "04-27", "rank": 2 },
+    { "key": "StNicholasFlue", "day": "09-25", "rank": 6,
+      "readings": { "first_reading": "Wisdom 7:27c-8:2a, 3-7, 9", "responsorial_psalm": "Psalm 90:12-13, 14-15, 16-17ab", "second_reading": "Romans 14:17-19", "gospel_acclamation": "Psalm 84:5-6", "gospel": "Matthew 19:27-29" } }
+  ],
+  "switzerland-italian": [
+    { "key": "StNicholasFlue", "day": "09-25", "rank": 6,
+      "readings": { "first_reading": "Wisdom 7:27-8:1, 5-9", "responsorial_psalm": "Psalm 78:3-4, 23-25, 54", "second_reading": "Romans 14:17-19", "gospel_acclamation": "2 Corinthians 8:9", "gospel": "Matthew 19:27-29" } }
   ],
   "canada": [
     { "key": "StsCosmasDamian", "day": "09-25", "rank": 2 },
