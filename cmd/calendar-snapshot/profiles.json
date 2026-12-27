@@ -7,6 +7,7 @@
   {
     "id": "de", "country": "DE", "default": true, "scope": "regional_baseline",
     "epiphany": "JAN6", "ascension": "THURSDAY", "corpus_christi": "THURSDAY",
+    "proper": ["german-regional", "germany"],
     "review_url": "https://schott.erzabtei-beuron.de/register/kalendarium/index.html"
   },
   {

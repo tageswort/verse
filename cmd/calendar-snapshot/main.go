@@ -45,6 +45,8 @@ type profileConfig struct {
 	// Local gives the dates on which the country keeps a celebration of local.json, or one
 	// that its bishops' conference has moved from its own weekday to a Sunday.
 	Local map[string]string `json:"local"`
+	// Proper names the regional calendars of proper.json that the country follows.
+	Proper []string `json:"proper"`
 	// ReviewURL is an address with an optional {year}, or an object of addresses by year.
 	ReviewURL json.RawMessage `json:"review_url"`
 }
@@ -93,6 +95,8 @@ type apiEvent struct {
 	Readings json.RawMessage `json:"readings"`
 	// replaces is the key of the day's first event when a local celebration takes its place.
 	replaces string
+	// regional holds the readings of a regional lectionary when they differ from the general ones.
+	regional readings
 }
 
 type apiCalendar struct {
@@ -297,6 +301,18 @@ func buildProfile(config profileConfig, source *apiCalendar, year int, client *c
 	if err := observeLocally(byDate, config.Local, celebrations, year); err != nil {
 		return result, err
 	}
+	calendars, err := properCalendars()
+	if err != nil {
+		return result, err
+	}
+	for _, name := range config.Proper {
+		if calendars[name] == nil {
+			return result, fmt.Errorf("proper.json has no calendar %q", name)
+		}
+		if err := observeProper(byDate, calendars[name], year, names.englishName); err != nil {
+			return result, err
+		}
+	}
 
 	advent, err := eventDate(source.Events, "Advent1")
 	if err != nil {
@@ -320,6 +336,9 @@ func buildProfile(config profileConfig, source *apiCalendar, year int, client *c
 		}
 		for _, item := range events {
 			assigned := citations[item.Key].withoutBlanks()
+			if item.regional != nil {
+				assigned = item.regional
+			}
 			if assigned == nil && config.english() {
 				// The API returns a string here when it only names a common.
 				var fallback readings

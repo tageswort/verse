@@ -654,7 +654,14 @@
       "OrdWeekday19Saturday": "Sabato della Diciannovesima Settimana del Tempo Ordinario",
       "OrdWeekday31Monday": "Lunedì della Trentunesima Settimana del Tempo Ordinario",
       "StIsidoreFarmer": "Sant’Isidoro, agricoltore",
-      "GuadalupePatronMexico": "Beata Vergine Maria di Guadalupe"
+      "GuadalupePatronMexico": "Beata Vergine Maria di Guadalupe",
+      "OrdWeekday2Wednesday": "Mercoledì della Seconda Settimana del Tempo Ordinario",
+      "OrdWeekday33Tuesday": "Martedì della Trenta­treesima Settimana del Tempo Ordinario",
+      "AdventWeekday3Monday": "Lunedì della Terza Settimana dell'Avvento",
+      "EasterWeekday7Friday": "Venerdì della Settima Settimana di Pasqua",
+      "OrdWeekday2Thursday": "Giovedì della Seconda Settimana del Tempo Ordinario",
+      "OrdWeekday33Wednesday": "Mercoledì della Trenta­treesima Settimana del Tempo Ordinario",
+      "OrdWeekday9Monday": "Lunedì della Nona Settimana del Tempo Ordinario"
     }
   },
   "nl": {
@@ -675,7 +682,14 @@
       "OrdWeekday19Saturday": "Zaterdag in de Negentiende week door het jaar",
       "OrdWeekday31Monday": "Maandag in de Een­en­dertigste week door het jaar",
       "StIsidoreFarmer": "H. Isidorus, landbouwer",
-      "GuadalupePatronMexico": "H. Maagd Maria van Guadalupe"
+      "GuadalupePatronMexico": "H. Maagd Maria van Guadalupe",
+      "OrdWeekday2Wednesday": "Woensdag in de Tweede week door het jaar",
+      "OrdWeekday33Tuesday": "Dinsdag in de Drie­ën­dertigste week door het jaar",
+      "AdventWeekday3Monday": "Maandag in de Derde week van de advent",
+      "EasterWeekday7Friday": "Vrijdag na de Zevende zondag van pasen",
+      "OrdWeekday2Thursday": "Donderdag in de Tweede week door het jaar",
+      "OrdWeekday33Wednesday": "Woensdag in de Drie­ën­dertigste week door het jaar",
+      "OrdWeekday9Monday": "Maandag in de Negende week door het jaar"
     }
   },
   "id": {

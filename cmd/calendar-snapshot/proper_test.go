@@ -1,0 +1,51 @@
+package main
+
+import "testing"
+
+func TestRegionalCalendar(t *testing.T) {
+	byDate := map[string][]apiEvent{
+		"2027-02-24": {{Key: "LentWeekday2Wednesday", Season: "LENT"}},
+		"2027-05-23": {{Key: "Trinity", Grade: 7, Season: "ORDINARY_TIME"}},
+		"2027-05-28": {{Key: "StBoniface", Grade: 3, Season: "ORDINARY_TIME"}},
+		"2027-05-09": {{Key: "Easter7", Grade: 7, Season: "EASTER"}},
+		"2027-05-14": {{Key: "StMatthiasAp", Grade: 4, Season: "EASTER"}},
+		"2027-07-11": {{Key: "OrdSunday15", Grade: 5, Season: "ORDINARY_TIME"}},
+		"2027-11-16": {{Key: "OrdWeekday33Tuesday", Season: "ORDINARY_TIME"}, {Key: "StGertrudeGreat", Grade: 2}},
+		"2027-11-14": {{Key: "OrdSunday33", Grade: 5, Season: "ORDINARY_TIME"}},
+		"2027-11-17": {{Key: "StElizabethHungary", Grade: 3, Season: "ORDINARY_TIME"}},
+		"2027-11-19": {{Key: "OrdWeekday33Friday", Season: "ORDINARY_TIME"}},
+	}
+	days := []properDay{{Key: "StMatthiasAp", Day: "02-24", Rank: 4}, {Key: "StBenedict", Day: "07-11", Rank: 4}, {Key: "StBoniface", Day: "05-28", Rank: 4},
+		{Key: "StGertrudeGreat", Day: "11-17", Rank: 2}, {Key: "StElizabethHungary", Day: "11-19", Rank: 3}}
+	name := func(key string) string { return "Saint " + key }
+	if err := observeProper(byDate, days, 2027, name); err != nil {
+		t.Fatal(err)
+	}
+	expected := map[string][]string{
+		"2027-02-24": {"StMatthiasAp"},
+		"2027-05-14": {"EasterWeekday7Friday"},
+		"2027-05-28": {"StBoniface"},
+		"2027-07-11": {"OrdSunday15"},
+		"2027-11-16": {"OrdWeekday33Tuesday"},
+		"2027-11-17": {"OrdWeekday33Wednesday", "StGertrudeGreat"},
+		"2027-11-19": {"StElizabethHungary"},
+	}
+	for date, keys := range expected {
+		events := byDate[date]
+		if len(events) != len(keys) {
+			t.Errorf("%s: expected %v, got %+v", date, keys, events)
+			continue
+		}
+		for i, key := range keys {
+			if events[i].Key != key {
+				t.Errorf("%s: expected %v, got %+v", date, keys, events)
+			}
+		}
+	}
+	if weekday := byDate["2027-05-14"][0]; weekday.Name != "Friday of the 7th Week of Easter" || weekday.Season != "EASTER" {
+		t.Errorf("got %+v", weekday)
+	}
+	if err := observeProper(byDate, []properDay{{Key: "StLucy", Day: "02-24", Rank: 4}}, 2027, name); err == nil {
+		t.Error("two feasts on one day should be reported")
+	}
+}

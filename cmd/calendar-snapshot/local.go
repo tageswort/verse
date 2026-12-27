@@ -4,7 +4,6 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
-	"regexp"
 	"slices"
 	"time"
 )
@@ -54,8 +53,6 @@ func localCelebrations() (map[string]localCelebration, error) {
 	return celebrations, nil
 }
 
-var ordinarySunday = regexp.MustCompile(`^OrdSunday(\d+)$`)
-
 // observeLocally puts the celebrations of the country on their dates. They replace what the
 // source has on that day. A solemnity that the source keeps on its own weekday moves, and
 // that weekday becomes an ordinary one again.
@@ -89,7 +86,7 @@ func observeLocally(byDate map[string][]apiEvent, observed map[string]string, ce
 		moved[date] = []apiEvent{byDate[original][index]}
 		rest := slices.Delete(slices.Clone(byDate[original]), index, index+1)
 		if len(rest) == 0 {
-			weekday, err := ordinaryWeekday(byDate, original)
+			weekday, err := seasonWeekday(byDate, original, byDate[original][0].Season)
 			if err != nil {
 				return err
 			}
@@ -101,22 +98,6 @@ func observeLocally(byDate map[string][]apiEvent, observed map[string]string, ce
 		byDate[date] = events
 	}
 	return nil
-}
-
-// ordinaryWeekday names a weekday in Ordinary Time after the Sunday before it.
-func ordinaryWeekday(byDate map[string][]apiEvent, date string) (apiEvent, error) {
-	day, err := time.Parse(time.DateOnly, date)
-	if err != nil {
-		return apiEvent{}, err
-	}
-	sunday := day.AddDate(0, 0, -int(day.Weekday())).Format(time.DateOnly)
-	for _, item := range byDate[sunday] {
-		if match := ordinarySunday.FindStringSubmatch(item.Key); match != nil && day.Weekday() != time.Sunday {
-			return apiEvent{Key: "OrdWeekday" + match[1] + day.Weekday().String(), Date: date, Season: item.Season,
-				Name: fmt.Sprintf("%s of the %s Week of Ordinary Time", day.Weekday(), englishOrdinal(match[1]))}, nil
-		}
-	}
-	return apiEvent{}, fmt.Errorf("%s isn't a weekday after a Sunday in Ordinary Time", date)
 }
 
 func englishOrdinal(number string) string {

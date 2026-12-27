@@ -29,7 +29,7 @@ Export the bundled calendars as static JSON, with one file for each year and cal
 go run ./cmd/calendar-export -out ../tageswort-web/public/api/calendar
 ```
 
-To add a country, describe it in `cmd/calendar-snapshot/profiles.json` with the dates its bishops' conference uses for Epiphany, Ascension, and Corpus Christi, and add the same rule to `data/calendar_test.go`. Names that need a correction go in `cmd/calendar-snapshot/names.json`. Then rebuild the snapshot from a checkout of the citation corpus. This step needs a network connection.
+To add a country, describe it in `cmd/calendar-snapshot/profiles.json` with the dates its bishops' conference uses for Epiphany, Ascension, and Corpus Christi, and add the same rule to `data/calendar_test.go`. Celebrations that a region keeps every year on another day or with another rank go in `cmd/calendar-snapshot/proper.json`. Names that need a correction go in `cmd/calendar-snapshot/names.json`. Then rebuild the snapshot from a checkout of the citation corpus. This step needs a network connection.
 
 ```sh
 git clone https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI /tmp/litcal

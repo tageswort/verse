@@ -126,6 +126,40 @@ func TestGuadalupeOnASundayOfAdvent(t *testing.T) {
 	}
 }
 
+// Germany keeps some feasts on days or with ranks of its own.
+func TestRegionalCalendarOfGermany(t *testing.T) {
+	expected := map[string]string{
+		"de 2026-02-24": "StMatthiasAp 4", "de 2027-02-24": "StMatthiasAp 4", "nz 2027-05-14": "StMatthiasAp 4",
+		"de 2027-05-14": "EasterWeekday7Friday 0", "de 2027-05-31": "OrdWeekday9Monday 0", "nz 2027-05-31": "Visitation 4",
+		"de 2026-07-02": "Visitation 4", "de 2027-07-02": "Visitation 4", "de 2027-04-29": "StCatherineSiena 4",
+		"de 2027-06-05": "StBoniface 4", "nz 2026-06-05": "StBoniface 3", "nz 2027-06-05": "ImmaculateHeart 2",
+		"de 2027-07-11": "OrdSunday15 5", "de 2026-08-09": "OrdSunday19 5", "de 2027-08-09": "StEdithStein 4",
+		"de 2026-11-19": "StElizabethHungary 3", "de 2026-11-17": "OrdWeekday33Tuesday 0", "nz 2026-11-17": "StElizabethHungary 3",
+	}
+	found := 0
+	for _, year := range []int{2026, 2027} {
+		var calendar calendarFile
+		if err := ReadJSON(fmt.Sprintf("liturgy-%d.json.gz", year), &calendar); err != nil {
+			t.Fatal(err)
+		}
+		for _, profile := range calendar.Profiles {
+			for _, day := range profile.Days {
+				want := expected[profile.ID+" "+day.Date]
+				if want == "" {
+					continue
+				}
+				found++
+				if first := day.Events[0]; fmt.Sprintf("%s %d", first.Key, first.Rank) != want {
+					t.Errorf("%s %s: expected %s, got %s %d", profile.ID, day.Date, want, first.Key, first.Rank)
+				}
+			}
+		}
+	}
+	if found != len(expected) {
+		t.Errorf("found %d of %d days", found, len(expected))
+	}
+}
+
 func TestTransferredSolemnities(t *testing.T) {
 	easters := map[int]time.Time{
 		2026: time.Date(2026, time.April, 5, 0, 0, 0, 0, time.UTC),

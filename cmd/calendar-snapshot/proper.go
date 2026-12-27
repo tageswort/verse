@@ -1,0 +1,111 @@
+package main
+
+import (
+	_ "embed"
+	"encoding/json"
+	"fmt"
+	"regexp"
+	"slices"
+	"time"
+)
+
+//go:embed proper.json
+var properJSON []byte
+
+const (
+	optionalMemorial = 2
+	memorial         = 3
+	feast            = 4
+)
+
+// properDay is a celebration that a region keeps on a day or with a rank of its own, such as
+// Saint Matthias on 24 February in the German-speaking countries. The day is a month and a day.
+type properDay struct {
+	Key  string `json:"key"`
+	Day  string `json:"day"`
+	Rank int    `json:"rank"`
+	// Readings are given only when the regional lectionary has others than the general one.
+	Readings readings `json:"readings"`
+}
+
+func properCalendars() (map[string][]properDay, error) {
+	var calendars map[string][]properDay
+	if err := json.Unmarshal(properJSON, &calendars); err != nil {
+		return nil, fmt.Errorf("proper.json: %w", err)
+	}
+	return calendars, nil
+}
+
+// observeProper puts the celebrations of a regional calendar on their days. Each one leaves the day
+// it has in the source, which becomes a weekday again when nothing else is left. A Sunday or a
+// higher celebration takes precedence, and then the celebration is left out in that year.
+func observeProper(byDate map[string][]apiEvent, days []properDay, year int, name func(key string) string) error {
+	for _, proper := range days {
+		for date, events := range byDate {
+			rest := slices.DeleteFunc(slices.Clone(events), func(item apiEvent) bool { return item.Key == proper.Key })
+			if len(rest) == len(events) {
+				continue
+			}
+			if len(rest) == 0 && date == fmt.Sprintf("%d-%s", year, proper.Day) && proper.Rank >= memorial {
+				// The celebration only changes its rank and takes this place again below.
+				rest = []apiEvent{{Season: events[0].Season}}
+			}
+			if len(rest) == 0 {
+				weekday, err := seasonWeekday(byDate, date, events[0].Season)
+				if err != nil {
+					return err
+				}
+				rest = []apiEvent{weekday}
+			}
+			byDate[date] = rest
+		}
+	}
+	for _, proper := range days {
+		date := fmt.Sprintf("%d-%s", year, proper.Day)
+		events := byDate[date]
+		if len(events) == 0 {
+			return fmt.Errorf("no events on %s", date)
+		}
+		highest := slices.MaxFunc(events, func(a, b apiEvent) int { return a.Grade - b.Grade }).Grade
+		if highest == proper.Rank && proper.Rank >= memorial {
+			return fmt.Errorf("%s and %s have the same rank on %s", proper.Key, events[0].Key, date)
+		}
+		if highest > proper.Rank && highest >= memorial {
+			continue
+		}
+		item := apiEvent{Key: proper.Key, Name: name(proper.Key), Grade: proper.Rank, Date: date, Season: events[0].Season, regional: proper.Readings}
+		if item.Name == "" {
+			return fmt.Errorf("%s has no English name", proper.Key)
+		}
+		if proper.Rank == optionalMemorial {
+			byDate[date] = append(slices.Clone(events), item)
+		} else {
+			byDate[date] = []apiEvent{item}
+		}
+	}
+	return nil
+}
+
+var seasonSunday = regexp.MustCompile(`^(OrdSunday|Advent|Easter)(\d+)$`)
+
+// seasonWeekday names a weekday after the Sunday before it.
+func seasonWeekday(byDate map[string][]apiEvent, date, season string) (apiEvent, error) {
+	day, err := time.Parse(time.DateOnly, date)
+	if err != nil {
+		return apiEvent{}, err
+	}
+	sunday := day.AddDate(0, 0, -int(day.Weekday())).Format(time.DateOnly)
+	for _, item := range byDate[sunday] {
+		match := seasonSunday.FindStringSubmatch(item.Key)
+		if match == nil || day.Weekday() == time.Sunday {
+			continue
+		}
+		key, name := match[1], match[1]
+		if key == "OrdSunday" {
+			key, name = "Ord", "Ordinary Time"
+		}
+		return apiEvent{Key: key + "Weekday" + match[2] + day.Weekday().String(), Date: date, Season: season,
+			Name: fmt.Sprintf("%s of the %s Week of %s", day.Weekday(), englishOrdinal(match[2]), name)}, nil
+	}
+	return apiEvent{}, fmt.Errorf("%s isn't a weekday after a numbered Sunday", date)
+}
