@@ -45,7 +45,7 @@ type profileConfig struct {
 	// Local gives the dates on which the country keeps a celebration of local.json, or one
 	// that its bishops' conference has moved from its own weekday to a Sunday.
 	Local map[string]string `json:"local"`
-	// Proper names the regional calendars of proper.json that the country follows.
+	// Proper names the calendars of proper.json that the country follows besides the general one.
 	Proper []string `json:"proper"`
 	// ReviewURL is an address with an optional {year}, or an object of addresses by year.
 	ReviewURL json.RawMessage `json:"review_url"`
@@ -305,7 +305,8 @@ func buildProfile(config profileConfig, source *apiCalendar, year int, client *c
 	if err != nil {
 		return result, err
 	}
-	for _, name := range config.Proper {
+	// The general calendar comes first, because it corrects the source for every country.
+	for _, name := range append([]string{"general"}, config.Proper...) {
 		if calendars[name] == nil {
 			return result, fmt.Errorf("proper.json has no calendar %q", name)
 		}

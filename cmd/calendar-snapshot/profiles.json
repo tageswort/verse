@@ -7,7 +7,7 @@
   {
     "id": "de", "country": "DE", "default": true, "scope": "regional_baseline",
     "epiphany": "JAN6", "ascension": "THURSDAY", "corpus_christi": "THURSDAY",
-    "proper": ["german-regional", "germany"],
+    "proper": ["europe", "german-regional", "germany"],
     "review_url": "https://schott.erzabtei-beuron.de/register/kalendarium/index.html"
   },
   {
@@ -25,6 +25,7 @@
   {
     "id": "at", "country": "AT", "default": true, "scope": "regional_baseline",
     "epiphany": "JAN6", "ascension": "THURSDAY", "corpus_christi": "THURSDAY",
+    "proper": ["europe", "german-regional"],
     "review_url": "https://schott.erzabtei-beuron.de/register/kalendarium/index.html"
   },
   {
@@ -35,6 +36,7 @@
   {
     "id": "be", "country": "BE", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "THURSDAY", "corpus_christi": "SUNDAY",
+    "proper": ["europe"],
     "review_url": "https://gcatholic.org/calendar/{year}/BE-en"
   },
   {
@@ -52,12 +54,14 @@
   {
     "id": "es", "country": "ES", "default": true, "scope": "regional_baseline",
     "epiphany": "JAN6", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
+    "proper": ["europe"],
     "local": { "2026-07-25": "StJamesPatronSpain", "2027-07-25": "StJamesPatronSpain" },
     "review_url": "https://gcatholic.org/calendar/{year}/ES-es"
   },
   {
     "id": "fr", "country": "FR", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "THURSDAY", "corpus_christi": "SUNDAY",
+    "proper": ["europe"],
     "review_url": {
       "2026": "https://liturgie.catholique.fr/wp-content/uploads/sites/11/2026/02/33-ORDO-2025-2026-ANNEE-A.pdf",
       "2027": "https://liturgie.catholique.fr/wp-content/uploads/sites/11/2026/02/34-ORDO-2026-2027-ANNEE-B.pdf"
@@ -66,6 +70,7 @@
   {
     "id": "gb-england-wales", "country": "GB", "default": true, "scope": "regional_baseline",
     "epiphany": "JAN6", "ascension": "THURSDAY", "corpus_christi": "SUNDAY",
+    "proper": ["europe"],
     "local": { "2026-06-28": "StsPeterPaulAp", "2026-08-16": "Assumption", "2027-10-31": "AllSaints" },
     "review_url": {
       "2026": "https://liturgyoffice.org.uk/Calendar/2026/Calendar-2026.pdf",
@@ -75,6 +80,7 @@
   {
     "id": "ie", "country": "IE", "default": true, "scope": "regional_baseline",
     "epiphany": "JAN6", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
+    "proper": ["europe"],
     "review_url": "https://gcatholic.org/calendar/{year}/IE-en"
   },
   {
@@ -86,6 +92,7 @@
   {
     "id": "it", "country": "IT", "default": true, "scope": "national_baseline",
     "nation": "IT", "locale": "it_IT",
+    "proper": ["europe"],
     "review_url": "https://www.chiesacattolica.it/liturgia-del-giorno/"
   },
   {
@@ -97,6 +104,7 @@
   {
     "id": "nl", "country": "NL", "default": true, "scope": "national_baseline",
     "nation": "NL", "locale": "nl_NL",
+    "proper": ["europe"],
     "review_url": "https://gcatholic.org/calendar/{year}/NL-en"
   },
   {
@@ -108,6 +116,7 @@
   {
     "id": "pt", "country": "PT", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "THURSDAY",
+    "proper": ["europe"],
     "local": { "2027-02-07": "FiveWoundsLord" },
     "review_url": "https://gcatholic.org/calendar/{year}/PT-pt"
   }

@@ -126,15 +126,27 @@ func TestGuadalupeOnASundayOfAdvent(t *testing.T) {
 	}
 }
 
-// Germany keeps some feasts on days or with ranks of its own.
-func TestRegionalCalendarOfGermany(t *testing.T) {
+// The German-speaking countries keep some feasts on days or with ranks of their own. Only Germany keeps
+// Saint Boniface as a feast. Europe keeps its patrons as feasts, and every country Saint Mary Magdalene.
+func TestRegionalCalendars(t *testing.T) {
 	expected := map[string]string{
-		"de 2026-02-24": "StMatthiasAp 4", "de 2027-02-24": "StMatthiasAp 4", "nz 2027-05-14": "StMatthiasAp 4",
-		"de 2027-05-14": "EasterWeekday7Friday 0", "de 2027-05-31": "OrdWeekday9Monday 0", "nz 2027-05-31": "Visitation 4",
-		"de 2026-07-02": "Visitation 4", "de 2027-07-02": "Visitation 4", "de 2027-04-29": "StCatherineSiena 4",
-		"de 2027-06-05": "StBoniface 4", "nz 2026-06-05": "StBoniface 3", "nz 2027-06-05": "ImmaculateHeart 2",
-		"de 2027-07-11": "OrdSunday15 5", "de 2026-08-09": "OrdSunday19 5", "de 2027-08-09": "StEdithStein 4",
-		"de 2026-11-19": "StElizabethHungary 3", "de 2026-11-17": "OrdWeekday33Tuesday 0", "nz 2026-11-17": "StElizabethHungary 3",
+		"de 2026-02-24": "StMatthiasAp 4", "at 2027-02-24": "StMatthiasAp 4", "nz 2027-05-14": "StMatthiasAp 4",
+		"de 2027-05-14": "EasterWeekday7Friday 0", "at 2027-05-31": "OrdWeekday9Monday 0", "nz 2027-05-31": "Visitation 4",
+		"de 2026-07-02": "Visitation 4", "at 2027-07-02": "Visitation 4", "de 2027-04-29": "StCatherineSiena 4",
+		"de 2027-06-05": "StBoniface 4", "at 2026-06-05": "StBoniface 3", "at 2027-06-05": "ImmaculateHeart 2",
+		"de 2027-07-11": "OrdSunday15 5", "de 2026-08-09": "OrdSunday19 5", "at 2027-08-09": "StEdithStein 4",
+		"de 2026-11-19": "StElizabethHungary 3", "at 2026-11-17": "OrdWeekday33Tuesday 0", "nz 2026-11-17": "StElizabethHungary 3",
+	}
+	countries := map[string]bool{"at": true, "be": true, "de": true, "es": true, "fr": true, "gb-england-wales": true, "ie": true, "it": true, "nl": true, "pt": true}
+	for id := range expectedDates {
+		expected[id+" 2026-07-22"], expected[id+" 2027-07-22"] = "StMaryMagdalene 4", "StMaryMagdalene 4"
+		if countries[id] {
+			expected[id+" 2026-02-14"], expected[id+" 2027-04-29"] = "StsCyrilMethodius 4", "StCatherineSiena 4"
+			expected[id+" 2026-07-11"], expected[id+" 2027-07-23"] = "StBenedict 4", "StBridget 4"
+			expected[id+" 2027-08-09"] = "StEdithStein 4"
+		} else {
+			expected[id+" 2026-02-14"], expected[id+" 2026-07-11"] = "StsCyrilMethodius 3", "StBenedict 3"
+		}
 	}
 	found := 0
 	for _, year := range []int{2026, 2027} {
