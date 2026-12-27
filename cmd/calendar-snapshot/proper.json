@@ -29,8 +29,23 @@
       "readings": { "first_reading": "Acts 26:19-23", "responsorial_psalm": "Psalm 117:1, 2", "gospel": "John 15:14-16a, 18-20|John 10:11-16" } }
   ],
   "england-wales": [
+    { "key": "StPatrick", "day": "03-17", "rank": 4 },
     { "key": "StJohnNewman", "day": "10-09", "rank": 4,
-      "readings": { "first_reading": "1 Corinthians 2:10-16", "responsorial_psalm": "Psalm 145:8-14", "gospel_acclamation": "Hebrews 4:12", "gospel": "Matthew 13:47-52" } }
+      "readings": { "first_reading": "1 Corinthians 2:10-16", "responsorial_psalm": "Psalm 145:8-14", "gospel_acclamation": "Hebrews 4:12", "gospel": "Matthew 13:47-52" } },
+    { "key": "StThomasBecket", "day": "12-29", "rank": 4,
+      "readings": { "first_reading": "Colossians 1:24-29", "responsorial_psalm": "Psalm 34:2-3, 4-5, 6-7, 8-9", "gospel_acclamation": "John 10:14", "gospel": "Luke 22:24-30" } }
+  ],
+  "ireland": [
+    { "key": "StPatrick", "day": "03-17", "rank": 6,
+      "readings": { "first_reading": "Sirach 39:6-10", "responsorial_psalm": "Psalm 116:12-13, 14-15, 16-17, 18-19", "second_reading": "2 Timothy 4:1-8", "gospel_acclamation": "James 1:21", "gospel": "Matthew 13:24-32" } }
+  ],
+  "australia": [
+    { "key": "StPatrick", "day": "03-17", "rank": 6,
+      "readings": { "first_reading": "Jeremiah 1:4-9", "responsorial_psalm": "Psalm 117:1, 2", "second_reading": "Acts 13:46-49", "gospel_acclamation": "Luke 4:18-19", "gospel": "Luke 10:1-12, 17-20" } }
+  ],
+  "new-zealand": [
+    { "key": "StPatrick", "day": "03-17", "rank": 4,
+      "readings": { "first_reading": "Jeremiah 1:4-9|Acts 13:46-49", "responsorial_psalm": "Psalm 117:1, 2", "gospel_acclamation": "Luke 4:18-19", "gospel": "Luke 10:1-12, 17-20" } }
   ],
   "switzerland-german": [
     { "key": "StNicholasFlue", "day": "09-25", "rank": 6,

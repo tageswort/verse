@@ -61,6 +61,31 @@ func christmasWeekday(date, season string) (apiEvent, error) {
 		Name: day.Weekday().String() + " - Christmas Weekday"}, nil
 }
 
+// keepsItsMass says whether the Mass of the day stays when a memorial falls on it: on the weekdays of Lent and from
+// 17 to 31 December, that is on the last days of Advent and in the Octave of Christmas.
+func keepsItsMass(date, season string) bool {
+	return season == "LENT" || date[len("2026-"):] >= "12-17"
+}
+
+// withCommemorations makes the memorials on such a day commemorations, which have the lowest rank above the weekday.
+// Only the collect can be taken from them (General Instruction of the Roman Missal, no. 355a), so they have no readings.
+func withCommemorations(events []event, date, season string) ([]event, error) {
+	if !keepsItsMass(date, season) {
+		return events, nil
+	}
+	changed := slices.Clone(events)
+	for i, item := range events {
+		if item.Rank == 0 || item.Rank > memorial {
+			continue
+		}
+		if !slices.ContainsFunc(events, func(other event) bool { return other.Rank == 0 && len(other.Readings) > 0 }) {
+			return nil, fmt.Errorf("%s has no weekday beside it", item.Key)
+		}
+		changed[i].Rank, changed[i].Readings, changed[i].ReadingSources = commemoration, nil, nil
+	}
+	return changed, nil
+}
+
 // massReadings are the parts of a weekday Mass, in their order.
 var massReadings = []string{"first_reading", "responsorial_psalm", "gospel_acclamation", "gospel"}
 

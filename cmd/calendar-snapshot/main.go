@@ -375,7 +375,10 @@ func buildProfile(config profileConfig, source *apiCalendar, year int, client *c
 			entry.Events = append(entry.Events, event{Key: eventKey(item.Key, key), Name: name, Rank: item.Grade, Readings: assigned,
 				ReadingSources: item.sources})
 		}
-		if entry.Events, err = withWeekdayReadings(withoutReplaced(entry.Events)); err != nil {
+		if entry.Events, err = withCommemorations(withoutReplaced(entry.Events), key, entry.Season); err != nil {
+			return result, fmt.Errorf("%s on %s: %w", config.ID, key, err)
+		}
+		if entry.Events, err = withWeekdayReadings(entry.Events); err != nil {
 			return result, fmt.Errorf("%s on %s: %w", config.ID, key, err)
 		}
 		result.Days = append(result.Days, entry)

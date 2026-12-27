@@ -14,9 +14,11 @@ import (
 var properJSON []byte
 
 const (
+	commemoration    = 1
 	optionalMemorial = 2
 	memorial         = 3
 	feast            = 4
+	solemnity        = 6
 )
 
 // properDay is a celebration that a region keeps on a day or with a rank of its own, such as
@@ -48,7 +50,8 @@ func properCalendars() (map[string][]properDay, error) {
 
 // observeProper puts the celebrations of a regional calendar on their days. Each one leaves the day
 // it has in the source, which becomes a weekday again when nothing else is left. A Sunday or a
-// higher celebration takes precedence, and then the celebration is left out in that year.
+// higher celebration takes precedence, and then the celebration is left out in that year. A solemnity moves to
+// another day instead, and that day has to be chosen first.
 func observeProper(byDate map[string][]apiEvent, days []properDay, year int, name func(key string) string) error {
 	for _, proper := range days {
 		for date, events := range byDate {
@@ -81,6 +84,9 @@ func observeProper(byDate map[string][]apiEvent, days []properDay, year int, nam
 			return fmt.Errorf("%s and %s have the same rank on %s", proper.Key, events[0].Key, date)
 		}
 		if highest > proper.Rank && highest >= memorial {
+			if proper.Rank >= solemnity {
+				return fmt.Errorf("%s gives way to %s on %s and needs another day", proper.Key, events[0].Key, date)
+			}
 			continue
 		}
 		item := apiEvent{Key: proper.Key, Name: name(proper.Key), Grade: proper.Rank, Date: date, Season: events[0].Season,

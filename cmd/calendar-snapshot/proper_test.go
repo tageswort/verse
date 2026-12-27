@@ -53,6 +53,21 @@ func TestRegionalCalendar(t *testing.T) {
 	}
 }
 
+// In 2024 Saint Patrick fell on a Sunday of Lent. A feast is left out then, but a solemnity is kept on another day.
+func TestSolemnityOnASundayOfLent(t *testing.T) {
+	days := func() map[string][]apiEvent {
+		return map[string][]apiEvent{"2024-03-17": {{Key: "Lent5", Grade: 7, Season: "LENT"}}}
+	}
+	name := func(key string) string { return key }
+	byDate := days()
+	if err := observeProper(byDate, []properDay{{Key: "StPatrick", Day: "03-17", Rank: 4}}, 2024, name); err != nil || byDate["2024-03-17"][0].Key != "Lent5" {
+		t.Errorf("got %+v, %v", byDate, err)
+	}
+	if err := observeProper(days(), []properDay{{Key: "StPatrick", Day: "03-17", Rank: 6}}, 2024, name); err == nil {
+		t.Error("a solemnity without a day should be reported")
+	}
+}
+
 // Where Corpus Christi takes the Sunday, the other days of the week still say which week it is.
 func TestWeekdayAfterASolemnityOnSunday(t *testing.T) {
 	byDate := map[string][]apiEvent{

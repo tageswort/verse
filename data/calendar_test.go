@@ -327,6 +327,81 @@ func TestWeekdayOnDaysWithOnlyOptionalMemorials(t *testing.T) {
 	})
 }
 
+// On the weekdays of Lent and from 17 to 31 December only the collect can come from a saint, so the day has one
+// Mass and one set of readings. The dates for 2027 were compared with the calendar of the bishops of the US.
+func TestCommemorations(t *testing.T) {
+	lent := map[string][2]string{"2026": {"2026-02-18", "2026-04-01"}, "2027": {"2027-02-10", "2027-03-24"}}
+	closed := map[string][2]string{"2026": {"2026-03-29", "2026-04-04"}, "2027": {"2027-03-21", "2027-03-27"}}
+	expected := map[string]string{
+		"us 2026-12-21": "AdventWeekdayDec21 StPeterCanisius", "us 2027-12-23": "AdventWeekdayDec23 StJohnKanty",
+		"us 2026-12-29": "ChristmasWeekdayDec29 StThomasBecket", "us 2027-03-17": "LentWeekday5Wednesday StPatrick",
+		"nl 2026-12-21": "AdventWeekdayDec21 StPeterCanisius", "us 2027-03-03": "LentWeekday3Wednesday StKatharineDrexel",
+		"us 2027-02-11": "ThursdayAfterAshWednesday OurLadyOfLourdes", "de 2027-02-27": "LentWeekday2Saturday StGregoryNarek",
+	}
+	found := map[string]bool{}
+	eachEvent(t, func(where string, item calendarEvent, day []calendarEvent) {
+		date := where[strings.LastIndex(where, " ")+1:]
+		year := date[:4]
+		keeps := date >= lent[year][0] && date <= lent[year][1] || date[5:] >= "12-17"
+		if item.Rank == 0 || item.Rank > 3 {
+			return
+		}
+		if (item.Rank == 1) != keeps {
+			t.Errorf("%s: %s has rank %d", where, item.Key, item.Rank)
+		}
+		if item.Rank != 1 {
+			return
+		}
+		if item.Readings != nil || item.Weekday != nil || item.Suggested != nil {
+			t.Errorf("%s: the commemoration of %s has readings", where, item.Key)
+		}
+		if len(day) != 2 || day[0].Rank != 0 || len(day[0].Readings) < 3 {
+			t.Errorf("%s: %s has no weekday beside it", where, item.Key)
+			return
+		}
+		if date == lent[year][0] || date >= closed[year][0] && date <= closed[year][1] {
+			t.Errorf("%s: %s falls on Ash Wednesday or in Holy Week", where, item.Key)
+		}
+		if want, ok := expected[where]; ok {
+			found[where] = want == day[0].Key+" "+item.Key
+		}
+	})
+	for where := range expected {
+		if !found[where] {
+			t.Errorf("%s: expected %s", where, expected[where])
+		}
+	}
+}
+
+// Four countries keep Saint Patrick as a feast or a solemnity in Lent, and England does the same with Saint Thomas Becket
+// in the Octave of Christmas. The Mass of the weekday gives way there.
+func TestSaintPatrickAndSaintThomasBecket(t *testing.T) {
+	expected := map[string]string{
+		"ie 03-17": "StPatrick 6: Sirach 39:6-10 | 2 Timothy 4:1-8 | Matthew 13:24-32",
+		"au 03-17": "StPatrick 6: Jeremiah 1:4-9 | Acts 13:46-49 | Luke 10:1-12, 17-20",
+		"nz 03-17": "StPatrick 4: Jeremiah 1:4-9|Acts 13:46-49 | <nil> | Luke 10:1-12, 17-20",
+
+		"gb-england-wales 03-17": "StPatrick 4: 1 Peter 4:7-11 | <nil> | Luke 5:1-11",
+		"gb-england-wales 12-29": "StThomasBecket 4: Colossians 1:24-29 | <nil> | Luke 22:24-30",
+	}
+	found := 0
+	eachEvent(t, func(where string, item calendarEvent, day []calendarEvent) {
+		profile, date, _ := strings.Cut(where, " ")
+		want := expected[profile+" "+date[5:]]
+		if want == "" {
+			return
+		}
+		found++
+		got := fmt.Sprintf("%s %d: %v | %v | %v", item.Key, item.Rank, item.Readings["first_reading"], item.Readings["second_reading"], item.Readings["gospel"])
+		if got != want || len(day) != 1 {
+			t.Errorf("%s: expected %s, got %s", where, want, got)
+		}
+	})
+	if found != 2*len(expected) {
+		t.Errorf("found %d of %d days", found, 2*len(expected))
+	}
+}
+
 func highest(day []calendarEvent) int {
 	return slices.MaxFunc(day, func(a, b calendarEvent) int { return a.Rank - b.Rank }).Rank
 }

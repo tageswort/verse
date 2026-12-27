@@ -80,3 +80,36 @@ func TestReadingsOfAMemorial(t *testing.T) {
 		t.Error("a memorial without its weekday should be reported")
 	}
 }
+
+// On the weekdays of Lent and from 17 to 31 December the Mass of the day stays, and a memorial gives at most its collect.
+func TestCommemorations(t *testing.T) {
+	assigned := readings{{label: "gospel", citation: "Matthew 16:13-19"}}
+	weekday := event{Key: "Weekday", Readings: assigned}
+	for _, item := range []struct {
+		date, season string
+		saint        event
+		rank         int
+	}{
+		{"2027-03-17", "LENT", event{Key: "StPatrick", Rank: 1, Readings: assigned}, 1},
+		{"2027-02-27", "LENT", event{Key: "StGregoryNarek", Rank: 2, Readings: assigned}, 1},
+		{"2026-12-21", "ADVENT", event{Key: "StPeterCanisius", Rank: 3, Readings: assigned}, 1},
+		{"2026-12-29", "CHRISTMAS", event{Key: "StThomasBecket", Rank: 1, Readings: assigned}, 1},
+		{"2026-12-16", "ADVENT", event{Key: "Local", Rank: 2, Readings: assigned}, 2},
+		{"2027-01-23", "ORDINARY_TIME", event{Key: "StVincentDeacon", Rank: 2, Readings: assigned}, 2},
+		{"2027-03-17", "LENT", event{Key: "StPatrick", Rank: 6, Readings: assigned}, 6},
+	} {
+		events, err := withCommemorations([]event{weekday, item.saint}, item.date, item.season)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if saint := events[1]; saint.Rank != item.rank || (len(saint.Readings) == 0) != (item.rank == 1) {
+			t.Errorf("%s: got %+v", item.date, saint)
+		}
+		if len(events[0].Readings) != 1 || item.saint.Readings == nil {
+			t.Errorf("%s: the weekday changed", item.date)
+		}
+	}
+	if _, err := withCommemorations([]event{{Key: "StPatrick", Rank: 1}}, "2027-03-17", "LENT"); err == nil {
+		t.Error("a commemoration without its weekday should be reported")
+	}
+}

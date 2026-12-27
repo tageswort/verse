@@ -2,6 +2,7 @@
   {
     "id": "nz", "country": "NZ", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
+    "proper": ["new-zealand"],
     "review_url": "https://catholic.org.nz/resources/national-calendar-{year}"
   },
   {
@@ -32,6 +33,7 @@
   {
     "id": "au", "country": "AU", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
+    "proper": ["australia"],
     "review_url": "https://nlc.catholic.org.au/current-liturgical-calendar"
   },
   {
@@ -82,7 +84,7 @@
   {
     "id": "ie", "country": "IE", "default": true, "scope": "regional_baseline",
     "epiphany": "JAN6", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
-    "proper": ["europe"],
+    "proper": ["europe", "ireland"],
     "review_url": "https://gcatholic.org/calendar/{year}/IE-en"
   },
   {
