@@ -71,5 +71,10 @@
   "canada": [
     { "key": "StsCosmasDamian", "day": "09-25", "rank": 2 },
     { "key": "StsJeanBrebeuf", "day": "09-26", "rank": 4 }
+  ],
+  "united-states": [
+    { "key": "StVincentDeacon", "day": "01-23", "rank": 2 },
+    { "key": "StCamillusDeLellis", "day": "07-18", "rank": 2 },
+    { "key": "StPaulCross", "day": "10-20", "rank": 2 }
   ]
 }

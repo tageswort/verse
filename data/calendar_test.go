@@ -332,6 +332,39 @@ func highest(day []calendarEvent) int {
 }
 
 // The three published sets for Saint Pedro Calungsod stay together, each with its source.
+// The source keeps three saints on their general days in the United States, where the bishops move them.
+func TestMovedMemorialsInTheUnitedStates(t *testing.T) {
+	saints := []string{"StVincentDeacon", "StCamillusDeLellis", "StPaulCross"}
+	// In 2027, 18 July is a Sunday.
+	moved := []string{"2026-01-23", "2026-07-18", "2026-10-20", "2027-01-23", "2027-10-20"}
+	general := []string{"2026-01-22", "2026-07-14", "2026-10-19", "2027-01-22", "2027-07-14", "2027-10-19"}
+	for id, want := range map[string][]string{"us": moved, "us-ascension-thursday": moved, "nz": general} {
+		var got []string
+		for _, year := range []int{2026, 2027} {
+			var calendar calendarFile
+			if err := ReadJSON(fmt.Sprintf("liturgy-%d.json.gz", year), &calendar); err != nil {
+				t.Fatal(err)
+			}
+			for _, profile := range calendar.Profiles {
+				if profile.ID != id {
+					continue
+				}
+				for _, day := range profile.Days {
+					if slices.ContainsFunc(day.Events, func(item calendarEvent) bool { return slices.Contains(saints, item.Key) }) {
+						got = append(got, day.Date)
+						if day.Events[0].Rank != 0 {
+							t.Errorf("%s %s: the weekday should stand first, got %s", id, day.Date, day.Events[0].Key)
+						}
+					}
+				}
+			}
+		}
+		if !slices.Equal(got, want) {
+			t.Errorf("%s: expected %v, got %v", id, want, got)
+		}
+	}
+}
+
 func TestReadingSetsOfCalungsod(t *testing.T) {
 	expected := map[string]string{
 		"schema_one":   "Sirach 51:1-8 | Psalm 34:2-3, 4-5, 6-7, 8-9 | <nil> | Luke 9:23-26 | Archdiocese of Manila",

@@ -12,13 +12,14 @@
   },
   {
     "id": "us", "country": "US", "default": true, "scope": "national_baseline",
-    "nation": "US", "locale": "en_US",
+    "nation": "US", "locale": "en_US", "proper": ["united-states"],
     "lectionaries": ["missals/propriumdesanctis_US_2011/lectionary/en_US.json", "calendars/nations/US/lectionary/en_US.json"],
     "review_url": "https://www.usccb.org/resources/{year}cal.pdf"
   },
   {
     "id": "us-ascension-thursday", "country": "US", "default": false, "scope": "national_baseline",
     "nation": "US", "locale": "en_US", "thursday_ascension_diocese": "boston_us",
+    "proper": ["united-states"],
     "lectionaries": ["missals/propriumdesanctis_US_2011/lectionary/en_US.json", "calendars/nations/US/lectionary/en_US.json"],
     "review_url": "https://www.usccb.org/resources/{year}cal.pdf"
   },
