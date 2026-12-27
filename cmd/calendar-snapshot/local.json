@@ -26,5 +26,35 @@
   "FiveWoundsLord": {
     "name": "The Five Wounds of the Lord",
     "rank": 5
+  },
+  "HelpChristiansAustralia": {
+    "name": "Our Lady, Help of Christians, Patroness of Australia",
+    "rank": 6,
+    "readings": {
+      "": { "first_reading": "Genesis 3:9-15, 20", "responsorial_psalm": "Psalm 103:1-4, 8-9, 11-12", "second_reading": "Ephesians 3:14-19", "gospel_acclamation": "Cf. Luke 2:19", "gospel": "Luke 8:19-21" }
+    }
+  },
+  "EternalHighPriest": {
+    "name": "Our Lord Jesus Christ, the Eternal High Priest",
+    "rank": 4,
+    "readings": {
+      "A": { "first_reading": "Genesis 22:9-18|Hebrews 10:4-10", "responsorial_psalm": "Psalm 40:7-8a, 8b-9, 10-11ab, 17", "gospel": "Matthew 26:36-42" },
+      "B": { "first_reading": "Jeremiah 31:31-34|Hebrews 10:11-18", "responsorial_psalm": "Psalm 110:1bcde, 2, 3", "gospel": "Mark 14:22-25" }
+    }
+  },
+  "EternalHighPriestSpain": {
+    "name": "Our Lord Jesus Christ, the Eternal High Priest",
+    "rank": 4,
+    "readings": {
+      "A": { "first_reading": "Genesis 22:9-18|Hebrews 10:4-10", "responsorial_psalm": "Psalm 40:7-8a, 8b-9, 10-11ab, 17", "gospel": "Matthew 26:36-42" },
+      "B": { "first_reading": "Jeremiah 31:31-34|Hebrews 10:11-18", "responsorial_psalm": "Psalm 110:1, 2, 3, 4", "gospel": "Mark 14:12a, 22-25" }
+    }
+  },
+  "EternalHighPriestMexico": {
+    "name": "Our Lord Jesus Christ, the Eternal High Priest",
+    "rank": 4,
+    "readings": {
+      "": { "first_reading": "Isaiah 52:13-53:12|Hebrews 10:12-23", "responsorial_psalm": "Psalm 40:6, 8b-9, 10, 11", "gospel_acclamation": "Isaiah 42:1", "gospel": "Luke 22:14-20" }
+    }
   }
 }

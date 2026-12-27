@@ -34,6 +34,7 @@
     "id": "au", "country": "AU", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
     "proper": ["australia"],
+    "local": { "2026-05-25": "HelpChristiansAustralia", "2027-05-24": "HelpChristiansAustralia" },
     "review_url": "https://nlc.catholic.org.au/current-liturgical-calendar"
   },
   {
@@ -45,6 +46,7 @@
   {
     "id": "br", "country": "BR", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "THURSDAY",
+    "proper": ["brazil"],
     "local": { "2026-06-28": "StsPeterPaulAp", "2026-08-16": "Assumption", "2027-07-04": "StsPeterPaulAp", "2027-11-07": "AllSaints" },
     "review_url": "https://gcatholic.org/calendar/{year}/BR-pt"
   },
@@ -58,8 +60,11 @@
   {
     "id": "es", "country": "ES", "default": true, "scope": "regional_baseline",
     "epiphany": "JAN6", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
-    "proper": ["europe"],
-    "local": { "2026-07-25": "StJamesPatronSpain", "2027-07-25": "StJamesPatronSpain" },
+    "proper": ["europe", "spain"],
+    "local": {
+      "2026-05-28": "EternalHighPriestSpain", "2026-07-25": "StJamesPatronSpain",
+      "2027-05-20": "EternalHighPriestSpain", "2027-07-25": "StJamesPatronSpain"
+    },
     "review_url": "https://gcatholic.org/calendar/{year}/ES-es"
   },
   {
@@ -90,6 +95,7 @@
   {
     "id": "id", "country": "ID", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "THURSDAY", "corpus_christi": "SUNDAY",
+    "proper": ["indonesia"],
     "local": { "2026-08-16": "Assumption" },
     "review_url": "https://gcatholic.org/calendar/{year}/ID-en"
   },
@@ -102,7 +108,11 @@
   {
     "id": "mx", "country": "MX", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "THURSDAY",
-    "local": {"2026-12-12": "GuadalupePatronMexico", "2027-12-12": "GuadalupePatronMexico"},
+    "proper": ["mexico"],
+    "local": {
+      "2026-05-28": "EternalHighPriestMexico", "2026-12-12": "GuadalupePatronMexico",
+      "2027-05-20": "EternalHighPriestMexico", "2027-12-12": "GuadalupePatronMexico"
+    },
     "review_url": "https://gcatholic.org/calendar/{year}/MX-es"
   },
   {
@@ -114,7 +124,11 @@
   {
     "id": "ph", "country": "PH", "default": true, "scope": "regional_baseline",
     "epiphany": "SUNDAY_JAN2_JAN8", "ascension": "SUNDAY", "corpus_christi": "SUNDAY",
-    "proper": ["philippines"], "local": { "2026-01-18": "SantoNino", "2027-01-17": "SantoNino" },
+    "proper": ["philippines"],
+    "local": {
+      "2026-01-18": "SantoNino", "2026-05-28": "EternalHighPriest",
+      "2027-01-17": "SantoNino", "2027-05-20": "EternalHighPriest"
+    },
     "review_url": "https://gcatholic.org/calendar/{year}/PH-en"
   },
   {

@@ -406,6 +406,66 @@ func highest(day []calendarEvent) int {
 	return slices.MaxFunc(day, func(a, b calendarEvent) int { return a.Rank - b.Rank }).Rank
 }
 
+// TestNationalFeasts checks the days on which a country keeps its own celebration instead of the weekday.
+func TestNationalFeasts(t *testing.T) {
+	expected := map[string]string{
+		"br 2027-07-16": "OurLadyOfMountCarmel 4: Zechariah 2:14-17 | <nil> | Matthew 12:46-50",
+		"br 2027-08-23": "StRoseLima 4: 2 Corinthians 10:17-11:2 | <nil> | Matthew 13:44-46",
+		"br 2026-10-12": "AparecidaPatronBrazil 6: Esther 5:1b-2; 7:2b-3 | Revelation 12:1, 5, 13a, 15-16a | John 2:1-11",
+		"br 2027-10-12": "AparecidaPatronBrazil 6: Esther 5:1b-2; 7:2b-3 | Revelation 12:1, 5, 13a, 15-16a | John 2:1-11",
+		"br 2026-12-12": "OurLadyOfGuadalupe 4: Galatians 4:4-7 | <nil> | Luke 1:39-47",
+		"es 2026-05-28": "EternalHighPriestSpain 4: Genesis 22:9-18|Hebrews 10:4-10 | <nil> | Matthew 26:36-42",
+		"es 2027-05-20": "EternalHighPriestSpain 4: Jeremiah 31:31-34|Hebrews 10:11-18 | <nil> | Mark 14:12a, 22-25",
+		"es 2027-10-12": "OurLadyOfThePillar 4: 1 Chronicles 15:3-4, 15-16; 16:1-2|Acts 1:12-14 | <nil> | Luke 11:27-28",
+		"es 2027-10-15": "StTeresaJesus 4: Sirach 15:1-6 | <nil> | Matthew 11:25-30",
+		"mx 2027-02-05": "StPhilipJesus 4: 2 Corinthians 4:7-15|Wisdom 3:1-9 | <nil> | Luke 9:23-26",
+		"mx 2027-05-03": "HolyCrossMexico 4: Acts 2:14, 22-24, 32-36|Philippians 2:6-11 | <nil> | John 3:13-17",
+		"mx 2026-05-04": "StsPhilipJames 4: 1 Corinthians 15:1-8a | <nil> | John 14:6-14",
+		"mx 2027-05-04": "StsPhilipJames 4: 1 Corinthians 15:1-8a | <nil> | John 14:6-14",
+		"mx 2027-05-20": "EternalHighPriestMexico 4: Isaiah 52:13-53:12|Hebrews 10:12-23 | <nil> | Luke 22:14-20",
+		"mx 2027-08-30": "StRoseLima 4: 2 Corinthians 10:17-11:2 | <nil> | Matthew 13:44-46",
+		"ph 2026-05-28": "EternalHighPriest 4: Genesis 22:9-18|Hebrews 10:4-10 | <nil> | Matthew 26:36-42",
+		"ph 2027-05-20": "EternalHighPriest 4: Jeremiah 31:31-34|Hebrews 10:11-18 | <nil> | Mark 14:22-25",
+		"au 2026-05-25": "HelpChristiansAustralia 6: Genesis 3:9-15, 20 | Ephesians 3:14-19 | Luke 8:19-21",
+		"au 2027-05-24": "HelpChristiansAustralia 6: Genesis 3:9-15, 20 | Ephesians 3:14-19 | Luke 8:19-21",
+		"au 2026-08-08": "StMaryMacKillop 4: 1 Kings 17:8-16|Colossians 3:12-17 | <nil> | Matthew 6:25-34",
+		"au 2027-04-26": "StMarkEvangelist 4: 1 Peter 5:5b-14 | <nil> | Mark 16:15-20",
+		"nz 2027-04-26": "StMarkEvangelist 4: 1 Peter 5:5b-14 | <nil> | Mark 16:15-20",
+		"nz 2027-04-28": "StPeterChanel 4: 1 Corinthians 1:18-25 | <nil> | Mark 1:14-20",
+		"ie 2027-02-01": "StBrigidKildare 4: Job 31:16-20, 24-25, 31-32|Ephesians 3:14-21 | <nil> | Luke 6:32-38",
+		"ie 2027-06-09": "StColumba 4: Romans 12:1-2, 9-13|2 Corinthians 5:14-21 | <nil> | Matthew 8:18-27",
+		"ie 2027-11-06": "AllSaintsIreland 4: Hebrews 11:2; 12:1-4, 15; 13:1|Sirach 44:1-15 | <nil> | Luke 6:20-26",
+		"id 2027-10-01": "StThereseChildJesus 4: Isaiah 66:10-14c | <nil> | Matthew 18:1-5",
+		"id 2027-12-03": "StFrancisXavier 4: 1 Corinthians 9:16-19, 22-23 | <nil> | Mark 16:15-20",
+	}
+	// A Sunday takes precedence, and a feast that moved leaves its old day to the weekday.
+	first := map[string]string{
+		"au 2027-08-08": "OrdSunday19", "ie 2026-02-01": "OrdSunday4", "br 2027-12-12": "Advent3", "mx 2026-05-03": "Easter5",
+		"au 2026-04-26": "Easter4", "au 2026-04-25": "EasterWeekday3Saturday", "mx 2027-08-23": "OrdWeekday21Monday",
+	}
+	found := 0
+	eachEvent(t, func(where string, item calendarEvent, day []calendarEvent) {
+		if want := first[where]; want != "" && item.Key == day[0].Key {
+			found++
+			if item.Key != want {
+				t.Errorf("%s: expected %s, got %s", where, want, item.Key)
+			}
+		}
+		want := expected[where]
+		if want == "" {
+			return
+		}
+		found++
+		got := fmt.Sprintf("%s %d: %v | %v | %v", item.Key, item.Rank, item.Readings["first_reading"], item.Readings["second_reading"], item.Readings["gospel"])
+		if got != want || len(day) != 1 {
+			t.Errorf("%s: expected %s, got %s", where, want, got)
+		}
+	})
+	if found != len(expected)+len(first) {
+		t.Errorf("found %d of %d days", found, len(expected)+len(first))
+	}
+}
+
 // The three published sets for Saint Pedro Calungsod stay together, each with its source.
 // The source keeps three saints on their general days in the United States, where the bishops move them.
 func TestMovedMemorialsInTheUnitedStates(t *testing.T) {
